@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("EducationPlatforme")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8c6888ab03a1224b1d9f610b916720f3613b3927")]
 [assembly: System.Reflection.AssemblyProductAttribute("EducationPlatforme")]
 [assembly: System.Reflection.AssemblyTitleAttribute("EducationPlatforme")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

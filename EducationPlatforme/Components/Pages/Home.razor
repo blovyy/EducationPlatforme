@@ -1,7 +1,161 @@
 ﻿@page "/"
+@page "/home"
 
-<PageTitle>Home</PageTitle>
+<PageTitle>Главная | EducationPlatform</PageTitle>
 
-<h1>Hello, world!</h1>
+<div class="home-container">
+    <!-- Герой секция с приветствием -->
+    <section class="hero-section">
+        <h1 class="hero-title"> Карточки.есть</h1>
+        <p class="hero-subtitle">Образовательная платформа для вашего роста</p>
+    </section>
 
-Welcome to your new app.
+    <!-- Слайдер -->
+    <section class="slider-section">
+        <h2 class="section-title">Наши возможности</h2>
+
+        <div class="slider-container">
+            <button class="slider-btn prev" @onclick="PrevSlide">←</button>
+
+            <div class="slider">
+                @foreach (var image in images)
+                {
+                    <div class="slide @(image.Id == currentSlide ? "active" : "")">
+                        <img src="@image.Url" alt="@image.Alt" />
+                        <div class="slide-caption">
+                            <h3>@image.Title</h3>
+                            <p>@image.Description</p>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <button class="slider-btn next" @onclick="NextSlide">→</button>
+        </div>
+
+        <!-- Индикаторы слайдов (точки) -->
+        <div class="slider-dots">
+            @for (int i = 0; i < images.Count; i++)
+            {
+                <span class="dot @(i == currentSlide ? "active" : "")" @onclick="() => GoToSlide(i)"></span>
+            }
+        </div>
+    </section>
+
+    <!-- Преимущества -->
+    <section class="features-section">
+        <h2 class="section-title">Почему выбирают нас</h2>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📚</div>
+                <h3>100+ курсов</h3>
+                <p>Разнообразие направлений для любого уровня</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">👨‍🏫</div>
+                <h3>Опытные преподаватели</h3>
+                <p>Практики с многолетним опытом</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🎓</div>
+                <h3>Сертификаты</h3>
+                <p>Подтверждение ваших навыков</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">💻</div>
+                <h3>Доступ 24/7</h3>
+                <p>Учитесь в удобное время</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Призыв к действию -->
+    <section class="cta-section">
+        <h2>Готовы начать обучение?</h2>
+        <p>Присоединяйтесь к тысячам студентов уже сегодня</p>
+        <a href="/Account/Register" class="cta-button">Начать учиться 🌱</a>
+    </section>
+</div>
+
+@code {
+    private int currentSlide = 0;
+    private Timer? timer;
+    private List<SlideImage> images = new()
+    {
+        new SlideImage
+        {
+            Id = 0,
+            Url = "https://picsum.photos/800/400?random=1",
+            Alt = "Образование",
+            Title = "Качественное образование",
+            Description = "Лучшие курсы от профессионалов"
+        },
+        new SlideImage
+        {
+            Id = 1,
+            Url = "https://picsum.photos/800/400?random=2",
+            Alt = "Онлайн обучение",
+            Title = "Удобный формат",
+            Description = "Учитесь из любой точки мира"
+        },
+        new SlideImage
+        {
+            Id = 2,
+            Url = "https://picsum.photos/800/400?random=3",
+            Alt = "Сертификаты",
+            Title = "Сертификация",
+            Description = "Подтвердите свои знания"
+        },
+        new SlideImage
+        {
+            Id = 3,
+            Url = "https://picsum.photos/800/400?random=4",
+            Alt = "Сообщество",
+            Title = "Сообщество",
+            Description = "Общайтесь с единомышленниками"
+        }
+    };
+
+    protected override void OnInitialized()
+    {
+        // Запускаем таймер для автоматической смены слайдов каждые 3 секунды
+        timer = new Timer(_ =>
+        {
+            NextSlide();
+            InvokeAsync(StateHasChanged);
+        }, null, 3000, 3000);
+    }
+
+    private void NextSlide()
+    {
+        currentSlide = (currentSlide + 1) % images.Count;
+    }
+
+    private void PrevSlide()
+    {
+        currentSlide = (currentSlide - 1 + images.Count) % images.Count;
+    }
+
+    private void GoToSlide(int index)
+    {
+        currentSlide = index;
+    }
+
+    public void Dispose()
+    {
+        timer?.Dispose();
+    }
+
+    private class SlideImage
+    {
+        public int Id { get; set; }
+        public string Url { get; set; } = "";
+        public string Alt { get; set; } = "";
+        public string Title { get; set; } = "";
+        public string Description { get; set; } = "";
+    }
+}

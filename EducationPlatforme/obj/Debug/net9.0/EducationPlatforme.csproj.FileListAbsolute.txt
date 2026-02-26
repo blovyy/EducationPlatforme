@@ -378,7 +378,6 @@ D:\Users\eermo\Desktop\EducationPlatforme\EducationPlatforme\obj\Debug\net9.0\sc
 D:\Users\eermo\Desktop\EducationPlatforme\EducationPlatforme\obj\Debug\net9.0\scopedcss\Components\Layout\NavMenu.razor.rz.scp.css
 D:\Users\eermo\Desktop\EducationPlatforme\EducationPlatforme\obj\Debug\net9.0\scopedcss\bundle\EducationPlatforme.styles.css
 D:\Users\eermo\Desktop\EducationPlatforme\EducationPlatforme\obj\Debug\net9.0\scopedcss\projectbundle\EducationPlatforme.bundle.scp.css
-D:\Users\eermo\Desktop\EducationPlatforme\EducationPlatforme\obj\Debug\net9.0\compressed\7xm7xmx5zo-{0}-khy4lop6wu-khy4lop6wu.gz
 D:\Users\eermo\Desktop\EducationPlatforme\EducationPlatforme\obj\Debug\net9.0\compressed\zd6j3ohgvl-{0}-bqjiyaj88i-bqjiyaj88i.gz
 D:\Users\eermo\Desktop\EducationPlatforme\EducationPlatforme\obj\Debug\net9.0\compressed\3c9cbvoq03-{0}-c2jlpeoesf-c2jlpeoesf.gz
 D:\Users\eermo\Desktop\EducationPlatforme\EducationPlatforme\obj\Debug\net9.0\compressed\qbtbs0l3db-{0}-erw9l3u2r3-erw9l3u2r3.gz
@@ -423,8 +422,6 @@ D:\Users\eermo\Desktop\EducationPlatforme\EducationPlatforme\obj\Debug\net9.0\co
 D:\Users\eermo\Desktop\EducationPlatforme\EducationPlatforme\obj\Debug\net9.0\compressed\ok8tiyqzkq-{0}-h1s4sie4z3-h1s4sie4z3.gz
 D:\Users\eermo\Desktop\EducationPlatforme\EducationPlatforme\obj\Debug\net9.0\compressed\wgv2m5yr73-{0}-63fj8s7r0e-63fj8s7r0e.gz
 D:\Users\eermo\Desktop\EducationPlatforme\EducationPlatforme\obj\Debug\net9.0\compressed\rxsusfl8xe-{0}-0j3bgjxly4-0j3bgjxly4.gz
-D:\Users\eermo\Desktop\EducationPlatforme\EducationPlatforme\obj\Debug\net9.0\compressed\8ri4hawnvd-{0}-yt06xk084m-yt06xk084m.gz
-D:\Users\eermo\Desktop\EducationPlatforme\EducationPlatforme\obj\Debug\net9.0\compressed\lxjr8m8f6u-{0}-yt06xk084m-yt06xk084m.gz
 D:\Users\eermo\Desktop\EducationPlatforme\EducationPlatforme\obj\Debug\net9.0\staticwebassets.build.json
 D:\Users\eermo\Desktop\EducationPlatforme\EducationPlatforme\obj\Debug\net9.0\staticwebassets.build.json.cache
 D:\Users\eermo\Desktop\EducationPlatforme\EducationPlatforme\obj\Debug\net9.0\staticwebassets.development.json
@@ -434,3 +431,8 @@ D:\Users\eermo\Desktop\EducationPlatforme\EducationPlatforme\obj\Debug\net9.0\st
 D:\Users\eermo\Desktop\EducationPlatforme\EducationPlatforme\obj\Debug\net9.0\Educatio.D2614E1F.Up2Date
 D:\Users\eermo\Desktop\EducationPlatforme\EducationPlatforme\obj\Debug\net9.0\EducationPlatforme.genruntimeconfig.cache
 D:\Users\eermo\Desktop\EducationPlatforme\EducationPlatforme\obj\Debug\net9.0\ref\EducationPlatforme.dll
+D:\Users\eermo\Desktop\EducationPlatforme\EducationPlatforme\obj\Debug\net9.0\scopedcss\Components\Account\Pages\Register.razor.rz.scp.css
+D:\Users\eermo\Desktop\EducationPlatforme\EducationPlatforme\obj\Debug\net9.0\compressed\7xm7xmx5zo-{0}-kozt3so9kl-kozt3so9kl.gz
+D:\Users\eermo\Desktop\EducationPlatforme\EducationPlatforme\obj\Debug\net9.0\scopedcss\Components\Pages\Home.razor.rz.scp.css
+D:\Users\eermo\Desktop\EducationPlatforme\EducationPlatforme\obj\Debug\net9.0\compressed\8ri4hawnvd-{0}-ci76bjtxif-ci76bjtxif.gz
+D:\Users\eermo\Desktop\EducationPlatforme\EducationPlatforme\obj\Debug\net9.0\compressed\lxjr8m8f6u-{0}-ci76bjtxif-ci76bjtxif.gz
