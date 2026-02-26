@@ -1,0 +1,182 @@
+﻿@page "/Account/Register"
+@using System.ComponentModel.DataAnnotations
+@using System.Text
+@using System.Text.Encodings.Web
+@using Microsoft.AspNetCore.Identity
+@using Microsoft.AspNetCore.WebUtilities
+@using EducationPlatforme.Data
+
+@inject UserManager<ApplicationUser> UserManager
+@inject IUserStore<ApplicationUser> UserStore
+@inject SignInManager<ApplicationUser> SignInManager
+@inject IEmailSender<ApplicationUser> EmailSender
+@inject ILogger<Register> Logger
+@inject NavigationManager NavigationManager
+
+<PageTitle>Регистрация</PageTitle>
+
+<h1>Регистрация</h1>
+
+<div class="row">
+    <div class="col-lg-8">
+        @if (errorMessage != null)
+        {
+            <div class="alert alert-danger" role="alert">
+                @errorMessage
+            </div>
+        }
+
+        <EditForm Model="Input" method="post" OnValidSubmit="RegisterUser">
+            <DataAnnotationsValidator />
+            <ValidationSummary class="text-danger" />
+
+            <h2>Создание новой учетной записи</h2>
+            <hr />
+
+            <div class="form-floating mb-3">
+                <InputText @bind-Value="Input.UserName" class="form-control" id="username" placeholder="username" />
+                <label for="username">Логин (латиница и цифры, не менее 6 символов)</label>
+                <ValidationMessage For="() => Input.UserName" class="text-danger" />
+            </div>
+
+            <div class="form-floating mb-3">
+                <InputText @bind-Value="Input.FullName" class="form-control" id="fullname" placeholder="Иванов Иван Иванович" />
+                <label for="fullname">ФИО (кириллица и пробелы)</label>
+                <ValidationMessage For="() => Input.FullName" class="text-danger" />
+            </div>
+
+            <div class="form-floating mb-3">
+                <InputText @bind-Value="Input.PhoneNumber" class="form-control" id="phone" placeholder="8(XXX)XXX-XX-XX" />
+                <label for="phone">Телефон (формат: 8(XXX)XXX-XX-XX)</label>
+                <ValidationMessage For="() => Input.PhoneNumber" class="text-danger" />
+            </div>
+
+            <div class="form-floating mb-3">
+                <InputText @bind-Value="Input.Email" class="form-control" id="email" placeholder="name@example.com" />
+                <label for="email">Электронная почта</label>
+                <ValidationMessage For="() => Input.Email" class="text-danger" />
+            </div>
+
+            <div class="form-floating mb-3">
+                <InputText type="password" @bind-Value="Input.Password" class="form-control" id="password" placeholder="password" />
+                <label for="password">Пароль (минимум 8 символов)</label>
+                <ValidationMessage For="() => Input.Password" class="text-danger" />
+            </div>
+
+            <div class="form-floating mb-3">
+                <InputText type="password" @bind-Value="Input.ConfirmPassword" class="form-control" id="confirmPassword" placeholder="confirm password" />
+                <label for="confirmPassword">Подтверждение пароля</label>
+                <ValidationMessage For="() => Input.ConfirmPassword" class="text-danger" />
+            </div>
+
+            <button type="submit" class="w-100 btn btn-lg btn-primary">Создать пользователя</button>
+        </EditForm>
+    </div>
+</div>
+
+@code {
+    private string? errorMessage;
+    private IEnumerable<IdentityError>? identityErrors;
+
+    [SupplyParameterFromForm]
+    private InputModel Input { get; set; } = new();
+
+    [SupplyParameterFromQuery]
+    private string? ReturnUrl { get; set; }
+
+    private async Task RegisterUser()
+    {
+        try
+        {
+            // Создаем нового пользователя
+            var user = new ApplicationUser
+            {
+                UserName = Input.UserName,
+                Email = Input.Email,
+                PhoneNumber = Input.PhoneNumber,
+                FullName = Input.FullName
+            };
+
+            // Создаем пользователя в базе данных
+            var result = await UserManager.CreateAsync(user, Input.Password);
+
+            if (result.Succeeded)
+            {
+                Logger.LogInformation("Пользователь {UserName} успешно создан.", user.UserName);
+
+                // Отправка email для подтверждения (опционально)
+                if (UserManager.Options.SignIn.RequireConfirmedAccount)
+                {
+                    var code = await UserManager.GenerateEmailConfirmationTokenAsync(user);
+                    code = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(code));
+                    var callbackUrl = NavigationManager.GetUriWithQueryParameters(
+                        NavigationManager.ToAbsoluteUri("Account/ConfirmEmail").AbsoluteUri,
+                        new Dictionary<string, object?>
+                        {
+                            ["userId"] = user.Id,
+                            ["code"] = code,
+                            ["returnUrl"] = ReturnUrl
+                        });
+
+                    await EmailSender.SendConfirmationLinkAsync(user, Input.Email, HtmlEncoder.Default.Encode(callbackUrl));
+
+                    NavigationManager.NavigateTo($"Account/RegisterConfirmation?email={Uri.EscapeDataString(Input.Email)}&returnUrl={ReturnUrl}");
+                }
+                else
+                {
+                    // Сразу входим в систему
+                    await SignInManager.SignInAsync(user, isPersistent: false);
+                    NavigationManager.NavigateTo(ReturnUrl ?? "/");
+                }
+            }
+            else
+            {
+                // Показываем ошибки
+                identityErrors = result.Errors;
+                errorMessage = string.Join(Environment.NewLine, identityErrors.Select(e => e.Description));
+            }
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Ошибка при регистрации: {ex.Message}";
+            Logger.LogError(ex, "Ошибка регистрации для пользователя {UserName}", Input.UserName);
+        }
+    }
+
+    private sealed class InputModel
+    {
+        [Required(ErrorMessage = "Логин обязателен для заполнения")]
+        [RegularExpression(@"^[a-zA-Z0-9]{6,}$",
+            ErrorMessage = "Логин должен содержать только латиницу и цифры, не менее 6 символов")]
+        [Display(Name = "Логин")]
+        public string UserName { get; set; } = "";
+
+        [Required(ErrorMessage = "ФИО обязательно для заполнения")]
+        [RegularExpression(@"^[а-яА-Я\s]+$",
+            ErrorMessage = "ФИО должно содержать только кириллицу и пробелы")]
+        [Display(Name = "ФИО")]
+        public string FullName { get; set; } = "";
+
+        [Required(ErrorMessage = "Телефон обязателен для заполнения")]
+        [RegularExpression(@"^8\(\d{3}\)\d{3}-\d{2}-\d{2}$",
+            ErrorMessage = "Телефон должен быть в формате: 8(XXX)XXX-XX-XX")]
+        [Display(Name = "Телефон")]
+        public string PhoneNumber { get; set; } = "";
+
+        [Required(ErrorMessage = "Email обязателен для заполнения")]
+        [EmailAddress(ErrorMessage = "Введите корректный email адрес")]
+        [Display(Name = "Email")]
+        public string Email { get; set; } = "";
+
+        [Required(ErrorMessage = "Пароль обязателен для заполнения")]
+        [StringLength(100, ErrorMessage = "Пароль должен быть не менее {2} и не более {1} символов", MinimumLength = 8)]
+        [DataType(DataType.Password)]
+        [Display(Name = "Пароль")]
+        public string Password { get; set; } = "";
+
+        [DataType(DataType.Password)]
+        [Display(Name = "Подтверждение пароля")]
+        [Compare("Password", ErrorMessage = "Пароль и подтверждение пароля не совпадают")]
+        public string ConfirmPassword { get; set; } = "";
+    }
+}

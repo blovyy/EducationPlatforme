@@ -1,0 +1,122 @@
+﻿@page "/orders/details/{id:int}"
+@rendermode InteractiveServer
+@using EducationPlatforme.Data
+@using EducationPlatforme.Data.Enums
+@using EducationPlatforme.Extensions
+@using Microsoft.EntityFrameworkCore
+
+@inject ApplicationDbContext Ef
+
+<h3>Карточка заявки № @Order?.Id</h3>
+
+<div class="mb-3">
+    <label class="form-label">
+        Фамилия
+    </label>
+    <input @bind="Order.User.Family" type="text" readonly class="form-control">
+</div>
+
+<div class="mb-3">
+    <label class="form-label">
+        Имя
+    </label>
+    <input @bind="Order.User.Name" type="text" readonly class="form-control">
+</div>
+
+<div class="mb-3">
+    <label class="form-label">
+        Отчество
+    </label>
+    <input @bind="Order.User.Patronymic" type="text" readonly class="form-control">
+</div>
+
+<div class="mb-3">
+    <label class="form-label">
+        Почта
+    </label>
+    <input @bind="Order.User.Email" type="text" readonly class="form-control">
+</div>
+
+<div class="mb-3">
+    <label class="form-label">
+        Номер телефона
+    </label>
+    <input @bind="Order.User.PhoneNumber" type="text" readonly class="form-control">
+</div>
+
+<div class="mb-3">
+    <label class="form-label">
+        Записанный курс
+    </label>
+    <input @bind="Order.Course.Name" type="text" readonly class="form-control">
+</div>
+
+<div class="mb-3">
+    <label class="form-label">
+        Желаемая дата начала
+    </label>
+    <input @bind="Order.WishStart" type="text" readonly class="form-control">
+</div>
+
+<div class="mb-3">
+    <label class="form-label">
+        Дата оставленной заявки
+    </label>
+    <input @bind="Order.CreatedAt" type="text" readonly class="form-control">
+</div>
+
+
+<div class="mb-3">
+    <label class="form-label">
+        Способ оплаты
+    </label>
+    <input @bind="Order.PaymentType" type="text" readonly class="form-control">
+</div>
+
+<div class="mb-3">
+    <label class="form-label">
+        Текущий статус
+    </label>
+    <select @bind="Order.Status" class="form-select" aria-label="Default select example">
+        @foreach (var status in Enum.GetValues<OrderStatus>())
+        {
+            <option value="@status">@status.GetDisplayName()</option>
+        }
+    </select>
+</div>
+
+<button type="button" onclick="@Update"
+        class="btn btn-primary">
+    Обновить заявку
+</button>
+
+
+@code {
+
+    [Parameter] public int Id { get; set; }
+
+    private Order? Order { get; set; }
+
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+
+        Order = Ef.Orders
+        .Include(x => x.User)
+        .Include(x => x.Course)
+        .FirstOrDefault(x => x.Id == Id);
+    }
+
+    public void Update()
+    {
+        try
+        {
+            Ef.Update(Order);
+            Ef.SaveChanges();
+        }
+        catch (Exception ex)
+        {
+
+        }
+    }
+}

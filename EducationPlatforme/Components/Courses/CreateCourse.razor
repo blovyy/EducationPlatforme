@@ -1,0 +1,48 @@
+﻿@page "/courses/create"
+@using EducationPlatforme.Data
+@using Microsoft.AspNetCore.Authorization
+@rendermode InteractiveServer
+@inject ApplicationDbContext Ef
+@inject NavigationManager NavigationManager
+
+@attribute [Authorize(Roles = "admin")]
+
+<h3>Создать курс</h3>
+
+@if (!string.IsNullOrEmpty(msgError))
+{
+    <p>Ошибка при создании курса: @msgError</p>
+}
+
+<InputText @bind-Value="Course.Name" class="form-control"
+           placeholder="Название курса" />
+
+<InputText @bind-Value="Course.Description" class="form-control"
+           aria-required="true"
+           placeholder="Описание курса" />
+
+<button onclick="@CreateAndRedirect"
+        class="w-100 btn btn-lg btn-primary">
+    Создать курс
+</button>
+
+@code {
+
+    public Course Course = new();
+
+    private string msgError = string.Empty;
+
+    public void CreateAndRedirect()
+    {
+        try
+        {
+            Ef.Add(Course);
+            Ef.SaveChanges();
+            NavigationManager.NavigateTo("/courses/catalog");
+        }
+        catch (Exception ex)
+        {
+            msgError = ex.Message;
+        }
+    }
+}

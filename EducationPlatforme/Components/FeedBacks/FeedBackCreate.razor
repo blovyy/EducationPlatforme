@@ -1,0 +1,64 @@
+﻿@page "/feedback/course/{idCourse:int}"
+@inject ApplicationDbContext Ef
+@inject NavigationManager NavigationManager
+@inject AuthenticationStateProvider AuthenticationStateProvider
+@rendermode InteractiveServer
+@attribute [Authorize]
+
+@using EducationPlatforme.Data
+@using EducationPlatforme.Data.Enums
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.EntityFrameworkCore
+
+<h3>Оставить отзыв на курс</h3>
+<h4>@Course?.Name</h4>
+
+
+<label class="form-label">Оцените кол-во звезд: @feedBack.Star</label>
+<input @bind="feedBack.Star" type="range" class="form-range" min="1" max="5">
+
+<div class="mb-3">
+    <label class="form-label">
+        Расскажите как всё прошло?
+    </label>
+    <input @bind="feedBack.Comment" type="text" class="form-control">
+</div>
+
+<button type="button" onclick="@SendFeedBackAndRedirect"
+        class="btn btn-primary">
+    Отправь отзыв
+</button>
+
+@code {
+
+    [Parameter] public int IdCourse { get; set; }
+
+
+    private Course? Course;
+    private FeedBack feedBack = new FeedBack();
+
+    protected override void OnInitialized()
+    {
+        Course = Ef.Courses.FirstOrDefault(x => x.Id == IdCourse);
+    }
+
+
+    public void SendFeedBackAndRedirect()
+    {
+        try
+        {
+            var state = AuthenticationStateProvider.GetAuthenticationStateAsync().GetAwaiter().GetResult();
+            var userId = state.User.Claims.First(x => x.Type == "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier").Value;
+            feedBack.UserId = userId;
+            feedBack.CourseId = Course.Id;
+            Ef.Add(feedBack);
+            Ef.SaveChanges();
+            NavigationManager.NavigateTo("/feedback/create/success");
+
+        }
+        catch (Exception ex)
+        {
+
+        }
+    }
+}

@@ -1,0 +1,24 @@
+﻿@page "/courses/catalog"
+@using EducationPlatforme.Data
+@rendermode InteractiveServer
+@inject ApplicationDbContext Ef
+
+<h3>Каталог курсов</h3>
+
+@foreach (var course in Ef.Courses.ToList())
+{
+    <div class="card">
+        <div class="card-header">
+            Курс
+        </div>
+        <div class="card-body">
+            <h5 class="card-title">@course.Name</h5>
+            <p class="card-text">@course.Description</p>
+            <a href="@($"/feedback/view/{course.Id}")" class="btn btn-primary">Посмотреть отзывы</a>
+        </div>
+    </div>
+}
+
+@code {
+
+}

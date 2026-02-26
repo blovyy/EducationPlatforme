@@ -1,0 +1,59 @@
+﻿@page "/orders/my"
+@using EducationPlatforme.Data
+@using EducationPlatforme.Data.Enums
+@using EducationPlatforme.Extensions
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.EntityFrameworkCore
+@rendermode InteractiveServer
+@inject ApplicationDbContext Ef
+@inject NavigationManager NavigationManager
+@inject AuthenticationStateProvider AuthenticationStateProvider
+
+@attribute [Authorize]
+
+<h3>Мои заявки</h3>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th scope="col">ID заявки</th>
+            <th scope="col">Название курса</th>
+            <th scope="col">Желаемая дата</th>
+            <th scope="col">Способ оплаты</th>
+            <th scope="col">Статус</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var order in Orders)
+        {
+            <tr>
+                <th scope="row">@order.Id</th>
+                <td>@order.Course?.Name</td>
+                <td>@order.WishStart</td>
+                <td>@order.PaymentType</td>
+                <td>@order.Status.GetDisplayName()</td>
+                @if (order.Status == OrderStatus.EduationStart |
+                            order.Status == OrderStatus.EducationFinish)
+                {
+                    <a href="@($"/feedback/course/{order.CourseId}")"> Оставить отзыв</a>
+                }
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    private List<Order> Orders = new();
+
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+        var state = AuthenticationStateProvider.GetAuthenticationStateAsync().GetAwaiter().GetResult();
+        var userId = state.User.Claims.First(x => x.Type == "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier").Value;
+
+        Orders = Ef.Orders
+        .Include(x => x.Course)
+        .Where(x => x.UserId == userId)
+        .ToList();
+    }
+}

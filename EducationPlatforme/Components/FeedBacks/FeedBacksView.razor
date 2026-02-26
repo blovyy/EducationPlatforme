@@ -1,0 +1,47 @@
+﻿@page "/feedback/view/{idCourse:int}"
+@using EducationPlatforme.Data
+@using Microsoft.EntityFrameworkCore
+@rendermode InteractiveServer
+@inject ApplicationDbContext Ef
+@inject NavigationManager NavigationManager
+@inject AuthenticationStateProvider AuthenticationStateProvider
+
+<h3>Отзывы по курсу</h3>
+<h3>@Course?.Name</h3>
+<table class="table">
+    <thead>
+        <tr>
+            <th scope="col">Пользователь</th>
+            <th scope="col">Оценка</th>
+            <th scope="col">Комментарий</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var feedBack in feedBacks)
+        {
+            <tr>
+                <td>@feedBack.User?.Email</td>
+                <td>@feedBack.Star</td>
+                <td>@feedBack.Comment</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+
+    [Parameter] public int IdCourse { get; set; }
+
+    private Course? Course;
+    private List<FeedBack> feedBacks = new();
+
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+
+        feedBacks = Ef.FeedBacks.Include(x => x.User)
+        .Where(x => x.CourseId == IdCourse).ToList();
+
+        Course = Ef.Courses.FirstOrDefault(x => x.Id == IdCourse);
+    }
+}

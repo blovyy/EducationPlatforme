@@ -1,0 +1,66 @@
+﻿@using EducationPlatforme.Data
+@using EducationPlatforme.Data.Enums
+@using Microsoft.AspNetCore.Authorization
+
+@page "/orders/create"
+@rendermode InteractiveServer
+@inject ApplicationDbContext Ef
+@inject NavigationManager NavigationManager
+@inject AuthenticationStateProvider AuthenticationStateProvider
+
+@attribute [Authorize]
+
+<h3>Создать заявку на обучение</h3>
+
+@if (!string.IsNullOrEmpty(errorMsg))
+{
+    <p>Ошибка: @errorMsg</p>
+}
+
+<select @bind="Order.CourseId" class="form-select" aria-label="Default select example">
+    <option>Не выбрано</option>
+    @foreach (var course in Ef.Courses.ToList())
+    {
+        <option value="@course.Id">@course.Name</option>
+    }
+</select>
+
+<p>Желаемая дата начала обучения</p>
+<input @bind="Order.WishStart" type="date"
+       class="form-control"
+       placeholder="name@example.com">
+
+<p>Выберите способ оплаты</p>
+<select @bind="Order.PaymentType" class="form-select" aria-label="Default select example">
+    @foreach (var paymentType in Enum.GetValues<PaymentType>())
+    {
+        <option value="@paymentType">@paymentType</option>
+    }
+</select>
+
+<button type="button" onclick="@SendOrderAndRedirect"
+        class="btn btn-primary">
+    Отправить заявку
+</button>
+
+@code {
+    public Order Order = new();
+    public string errorMsg = string.Empty;
+
+    public void SendOrderAndRedirect()
+    {
+        try
+        {
+            var state = AuthenticationStateProvider.GetAuthenticationStateAsync().GetAwaiter().GetResult();
+            var userId = state.User.Claims.First(x => x.Type == "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier").Value;
+            Order.UserId = userId;
+            Ef.Add(Order);
+            Ef.SaveChanges();
+            NavigationManager.NavigateTo("/orders/create/success");
+        }
+        catch (Exception ex)
+        {
+            errorMsg = ex.Message;
+        }
+    }
+}

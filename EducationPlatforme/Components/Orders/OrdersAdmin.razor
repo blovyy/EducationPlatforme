@@ -1,0 +1,60 @@
+﻿@page "/orders/admin"
+
+@using EducationPlatforme.Data
+@using EducationPlatforme.Data.Enums
+@using EducationPlatforme.Extensions
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.EntityFrameworkCore
+
+@attribute [Authorize(Roles = "admin")]
+
+@rendermode InteractiveServer
+@inject ApplicationDbContext Ef
+@inject NavigationManager NavigationManager
+@inject AuthenticationStateProvider AuthenticationStateProvider
+
+
+<h3>Все заявки</h3>
+<table class="table">
+    <thead>
+        <tr>
+            <th scope="col">ID курса</th>
+            <th scope="col">Название курса</th>
+            <th scope="col">Желаемая дата</th>
+            <th scope="col">Способ оплаты</th>
+            <th scope="col">Статус</th>
+            <th scope="col">Пользователь</th>
+            <th scope="col">Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var order in Orders)
+        {
+            <tr>
+                <th scope="row">@order.Id</th>
+                <td>@order.Course?.Name</td>
+                <td>@order.WishStart</td>
+                <td>@order.PaymentType.GetDisplayName()</td>
+                <td>@order.Status.GetDisplayName()</td>
+                <td>@order.User?.Email</td>
+                <td>
+                    <a href="orders/details/@order.Id">Перейти в карточку</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+
+@code {
+    private List<Order> Orders = new();
+
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+        Orders = Ef.Orders
+        .Include(x => x.Course)
+        .Include(x => x.User)
+        .ToList();
+    }
+}
