@@ -1,5 +1,9 @@
 wwwroot\app.css
 wwwroot\favicon.png
+wwwroot\images\eeee.jpg
+wwwroot\images\qqq.jpg
+wwwroot\images\rrrr.jpg
+wwwroot\images\wwww.jpeg
 wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
 wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css.map
 wwwroot\lib\bootstrap\dist\css\bootstrap-grid.min.css

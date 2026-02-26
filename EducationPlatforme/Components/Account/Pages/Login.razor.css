@@ -1,0 +1,230 @@
+﻿
+
+/* Основные стили */
+.login-container {
+    max-width: 450px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Шапка */
+.login-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+    .login-header h1 {
+        color: #2e7d32;
+        font-size: 2.2rem;
+        margin-bottom: 10px;
+        font-weight: 600;
+    }
+
+    .login-header p {
+        color: #4caf50;
+        font-size: 1.1rem;
+    }
+
+/* Карточка входа */
+.login-card {
+    background: white;
+    border-radius: 24px;
+    padding: 35px 30px;
+    box-shadow: 0 15px 35px rgba(46, 125, 50, 0.15);
+    border: 1px solid #e8f5e9;
+}
+
+    .login-card h2 {
+        color: #2e7d32;
+        font-size: 1.5rem;
+        text-align: center;
+        margin-bottom: 25px;
+        font-weight: 500;
+    }
+
+/* Сообщение об ошибке */
+.error-message {
+    background: #ffebee;
+    border: 1px solid #ef5350;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 20px;
+    color: #c62828;
+    font-size: 0.95rem;
+    text-align: center;
+}
+
+/* Группа полей */
+.form-group {
+    margin-bottom: 20px;
+}
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        color: #2e7d32;
+        font-weight: 500;
+        font-size: 0.95rem;
+    }
+
+    .form-group input {
+        width: 100%;
+        padding: 14px 16px;
+        border: 2px solid #e8f5e9;
+        border-radius: 14px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        background: #f9f9f9;
+    }
+
+        .form-group input:focus {
+            border-color: #4caf50;
+            box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.2);
+            outline: none;
+            background: white;
+        }
+
+        .form-group input::placeholder {
+            color: #a5d6a7;
+        }
+
+/* Сообщения валидации */
+.validation-message {
+    color: #d32f2f;
+    font-size: 0.85rem;
+    margin-top: 5px;
+    display: block;
+}
+
+.validation-summary {
+    background: #ffebee;
+    border: 1px solid #ef5350;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 20px;
+    color: #c62828;
+}
+
+/* Чекбокс */
+.checkbox-group {
+    margin: 20px 0;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #2e7d32;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+    .checkbox-label input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        accent-color: #4caf50;
+        cursor: pointer;
+    }
+
+/* Кнопка входа */
+.login-button {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #2e7d32, #4caf50);
+    color: white;
+    border: none;
+    border-radius: 16px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 10px 0 20px 0;
+    box-shadow: 0 8px 20px rgba(46, 125, 50, 0.3);
+}
+
+    .login-button:hover {
+        background: linear-gradient(135deg, #1b5e20, #2e7d32);
+        transform: translateY(-2px);
+        box-shadow: 0 12px 25px rgba(46, 125, 50, 0.4);
+    }
+
+    .login-button:active {
+        transform: translateY(0);
+    }
+
+/* Ссылки */
+.login-links {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.link {
+    color: #4caf50;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+    .link:hover {
+        color: #2e7d32;
+        text-decoration: underline;
+    }
+
+.register-link {
+    color: #558b2f;
+    font-size: 0.95rem;
+    padding-top: 15px;
+    border-top: 1px solid #e8f5e9;
+}
+
+    .register-link a {
+        color: #2e7d32;
+        text-decoration: none;
+        font-weight: 600;
+        margin-left: 5px;
+        transition: all 0.2s ease;
+    }
+
+        .register-link a:hover {
+            color: #1b5e20;
+            text-decoration: underline;
+        }
+
+/* Адаптация для мобильных (390x844) */
+@media (max-width: 480px) {
+    .login-container {
+        padding: 10px;
+    }
+
+    .login-header h1 {
+        font-size: 1.8rem;
+    }
+
+    .login-header p {
+        font-size: 1rem;
+    }
+
+    .login-card {
+        padding: 25px 20px;
+        border-radius: 20px;
+    }
+
+        .login-card h2 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+        }
+
+    .form-group input {
+        padding: 12px 14px;
+        font-size: 0.95rem;
+    }
+
+    .login-button {
+        padding: 14px;
+        font-size: 1rem;
+    }
+}
+

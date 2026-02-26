@@ -1,204 +1,363 @@
-/* /Components/Account/Pages/Register.razor.rz.scp.css */
-/* Register.razor.css - только стили, без изменения кода */
+/* /Components/Account/Pages/Login.razor.rz.scp.css */
 
-/* Основной контейнер - центрируем всё */
-.register-container[b-k3kfxrbjya] {
+
+/* Основные стили */
+.login-container[b-kiztwhpaez] {
     max-width: 450px;
     margin: 0 auto;
     padding: 20px;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-/* Заголовок */
-h1[b-k3kfxrbjya] {
-    color: #2e7d32; /* темно-зеленый */
-    font-size: 2.2rem;
-    text-align: center;
-    margin-bottom: 10px;
-    font-weight: 600;
-}
-
-/* Подзаголовок */
-h2[b-k3kfxrbjya] {
-    color: #4caf50; /* средне-зеленый */
-    font-size: 1.2rem;
+/* Шапка */
+.login-header[b-kiztwhpaez] {
     text-align: center;
     margin-bottom: 30px;
-    font-weight: 400;
 }
 
-/* Карточка формы */
-.edit-form[b-k3kfxrbjya] {
+    .login-header h1[b-kiztwhpaez] {
+        color: #2e7d32;
+        font-size: 2.2rem;
+        margin-bottom: 10px;
+        font-weight: 600;
+    }
+
+    .login-header p[b-kiztwhpaez] {
+        color: #4caf50;
+        font-size: 1.1rem;
+    }
+
+/* Карточка входа */
+.login-card[b-kiztwhpaez] {
     background: white;
     border-radius: 24px;
-    padding: 30px 25px;
+    padding: 35px 30px;
     box-shadow: 0 15px 35px rgba(46, 125, 50, 0.15);
-    border: 1px solid #c8e6c9;
+    border: 1px solid #e8f5e9;
 }
 
-/* Поля ввода */
-.form-floating[b-k3kfxrbjya] {
-    margin-bottom: 20px;
-    position: relative;
-}
-
-    .form-floating input[b-k3kfxrbjya] {
-        width: 100%;
-        padding: 16px 15px;
-        border: 2px solid #e8f5e9;
-        border-radius: 16px;
-        font-size: 1rem;
-        transition: all 0.3s ease;
-        background: #f9f9f9;
-    }
-
-        .form-floating input:focus[b-k3kfxrbjya] {
-            border-color: #4caf50;
-            box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.2);
-            outline: none;
-            background: white;
-        }
-
-    .form-floating label[b-k3kfxrbjya] {
-        position: absolute;
-        left: 15px;
-        top: 50%;
-        transform: translateY(-50%);
-        color: #689f38;
-        font-weight: 500;
-        transition: all 0.2s ease;
-        pointer-events: none;
-        background: transparent;
-        padding: 0 5px;
-    }
-
-    /* Когда поле заполнено или в фокусе - label поднимается */
-    .form-floating input:focus ~ label[b-k3kfxrbjya],
-    .form-floating input:not(:placeholder-shown) ~ label[b-k3kfxrbjya] {
-        top: -10px;
-        left: 10px;
-        font-size: 0.8rem;
-        background: white;
+    .login-card h2[b-kiztwhpaez] {
         color: #2e7d32;
+        font-size: 1.5rem;
+        text-align: center;
+        margin-bottom: 25px;
+        font-weight: 500;
     }
 
-    /* Скрываем placeholder (он нужен только для работы логики) */
-    .form-floating input[b-k3kfxrbjya]::placeholder {
-        color: transparent;
-    }
-
-/* Кнопка регистрации */
-button[type="submit"][b-k3kfxrbjya] {
-    background: linear-gradient(135deg, #2e7d32, #4caf50);
-    color: white;
-    border: none;
-    border-radius: 16px;
-    padding: 16px 20px;
-    font-size: 1.1rem;
-    font-weight: 600;
-    width: 100%;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    margin: 20px 0 15px 0;
-    box-shadow: 0 8px 20px rgba(46, 125, 50, 0.3);
-}
-
-    button[type="submit"]:hover[b-k3kfxrbjya] {
-        background: linear-gradient(135deg, #1b5e20, #2e7d32);
-        transform: translateY(-3px);
-        box-shadow: 0 12px 25px rgba(46, 125, 50, 0.4);
-    }
-
-    button[type="submit"]:active[b-k3kfxrbjya] {
-        transform: translateY(0);
-    }
-
-/* Сообщения об ошибках */
-.validation-message[b-k3kfxrbjya] {
-    color: #d32f2f;
-    font-size: 0.8rem;
-    margin-top: 5px;
-    padding-left: 15px;
-    display: block;
-}
-
-/* Красное резюме ошибок (если есть) */
-.validation-summary-errors[b-k3kfxrbjya] {
+/* Сообщение об ошибке */
+.error-message[b-kiztwhpaez] {
     background: #ffebee;
     border: 1px solid #ef5350;
     border-radius: 12px;
     padding: 15px;
     margin-bottom: 20px;
     color: #c62828;
-    font-size: 0.9rem;
-}
-
-    .validation-summary-errors ul[b-k3kfxrbjya] {
-        margin: 5px 0 0 0;
-        padding-left: 20px;
-    }
-
-/* Ссылка на вход */
-p[b-k3kfxrbjya] {
+    font-size: 0.95rem;
     text-align: center;
-    margin-top: 20px;
-    color: #558b2f;
 }
 
-    p a[b-k3kfxrbjya] {
+/* Группа полей */
+.form-group[b-kiztwhpaez] {
+    margin-bottom: 20px;
+}
+
+    .form-group label[b-kiztwhpaez] {
+        display: block;
+        margin-bottom: 8px;
         color: #2e7d32;
-        text-decoration: none;
-        font-weight: 600;
-        border-bottom: 2px solid transparent;
-        transition: all 0.2s ease;
-    }
-
-        p a:hover[b-k3kfxrbjya] {
-            border-bottom-color: #4caf50;
-        }
-
-/* Горизонтальная линия */
-hr[b-k3kfxrbjya] {
-    border: none;
-    height: 2px;
-    background: linear-gradient(to right, transparent, #a5d6a7, transparent);
-    margin: 25px 0;
-}
-
-/* Адаптация для мобильных телефонов (390x844) */
-@media (max-width: 480px) {
-    .register-container[b-k3kfxrbjya] {
-        padding: 10px;
-    }
-
-    h1[b-k3kfxrbjya] {
-        font-size: 1.8rem;
-    }
-
-    .edit-form[b-k3kfxrbjya] {
-        padding: 20px 15px;
-        border-radius: 20px;
-    }
-
-    .form-floating input[b-k3kfxrbjya] {
-        padding: 14px 12px;
+        font-weight: 500;
         font-size: 0.95rem;
     }
 
-    button[type="submit"][b-k3kfxrbjya] {
+    .form-group input[b-kiztwhpaez] {
+        width: 100%;
+        padding: 14px 16px;
+        border: 2px solid #e8f5e9;
+        border-radius: 14px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        background: #f9f9f9;
+    }
+
+        .form-group input:focus[b-kiztwhpaez] {
+            border-color: #4caf50;
+            box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.2);
+            outline: none;
+            background: white;
+        }
+
+        .form-group input[b-kiztwhpaez]::placeholder {
+            color: #a5d6a7;
+        }
+
+/* Сообщения валидации */
+.validation-message[b-kiztwhpaez] {
+    color: #d32f2f;
+    font-size: 0.85rem;
+    margin-top: 5px;
+    display: block;
+}
+
+.validation-summary[b-kiztwhpaez] {
+    background: #ffebee;
+    border: 1px solid #ef5350;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 20px;
+    color: #c62828;
+}
+
+/* Чекбокс */
+.checkbox-group[b-kiztwhpaez] {
+    margin: 20px 0;
+}
+
+.checkbox-label[b-kiztwhpaez] {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #2e7d32;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+    .checkbox-label input[type="checkbox"][b-kiztwhpaez] {
+        width: 18px;
+        height: 18px;
+        accent-color: #4caf50;
+        cursor: pointer;
+    }
+
+/* Кнопка входа */
+.login-button[b-kiztwhpaez] {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #2e7d32, #4caf50);
+    color: white;
+    border: none;
+    border-radius: 16px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 10px 0 20px 0;
+    box-shadow: 0 8px 20px rgba(46, 125, 50, 0.3);
+}
+
+    .login-button:hover[b-kiztwhpaez] {
+        background: linear-gradient(135deg, #1b5e20, #2e7d32);
+        transform: translateY(-2px);
+        box-shadow: 0 12px 25px rgba(46, 125, 50, 0.4);
+    }
+
+    .login-button:active[b-kiztwhpaez] {
+        transform: translateY(0);
+    }
+
+/* Ссылки */
+.login-links[b-kiztwhpaez] {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.link[b-kiztwhpaez] {
+    color: #4caf50;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+    .link:hover[b-kiztwhpaez] {
+        color: #2e7d32;
+        text-decoration: underline;
+    }
+
+.register-link[b-kiztwhpaez] {
+    color: #558b2f;
+    font-size: 0.95rem;
+    padding-top: 15px;
+    border-top: 1px solid #e8f5e9;
+}
+
+    .register-link a[b-kiztwhpaez] {
+        color: #2e7d32;
+        text-decoration: none;
+        font-weight: 600;
+        margin-left: 5px;
+        transition: all 0.2s ease;
+    }
+
+        .register-link a:hover[b-kiztwhpaez] {
+            color: #1b5e20;
+            text-decoration: underline;
+        }
+
+/* Адаптация для мобильных (390x844) */
+@media (max-width: 480px) {
+    .login-container[b-kiztwhpaez] {
+        padding: 10px;
+    }
+
+    .login-header h1[b-kiztwhpaez] {
+        font-size: 1.8rem;
+    }
+
+    .login-header p[b-kiztwhpaez] {
+        font-size: 1rem;
+    }
+
+    .login-card[b-kiztwhpaez] {
+        padding: 25px 20px;
+        border-radius: 20px;
+    }
+
+        .login-card h2[b-kiztwhpaez] {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+        }
+
+    .form-group input[b-kiztwhpaez] {
+        padding: 12px 14px;
+        font-size: 0.95rem;
+    }
+
+    .login-button[b-kiztwhpaez] {
         padding: 14px;
         font-size: 1rem;
     }
 }
 
-/* Для очень маленьких экранов */
-@media (max-width: 360px) {
-    h1[b-k3kfxrbjya] {
-        font-size: 1.5rem;
+/* /Components/Account/Pages/Register.razor.rz.scp.css */
+
+
+/* Основной контейнер */
+[b-k3kfxrbjya] .row {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+
+
+/* Подзаголовок */
+[b-k3kfxrbjya] h2 {
+    color: #2e7d32;
+    text-align: center;
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    font-weight: 600;
+    border-bottom: 3px solid #4caf50;
+    padding-bottom: 10px;
+    display: inline-block;
+    width: auto;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Карточка формы */
+[b-k3kfxrbjya] .col-lg-8 {
+    background: white;
+    border-radius: 30px;
+    padding: 30px 25px !important;
+    box-shadow: 0 10px 30px rgba(46, 125, 50, 0.15);
+}
+
+/* Сообщение об ошибке */
+[b-k3kfxrbjya] .alert-danger {
+    background: #ffebee;
+    border-left: 4px solid #d32f2f;
+    border-radius: 12px;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    color: #d32f2f;
+}
+
+/* Поля ввода */
+[b-k3kfxrbjya] .form-floating {
+    margin-bottom: 15px;
+}
+
+    [b-k3kfxrbjya] .form-floating input {
+        width: 100%;
+        padding: 15px;
+        border: 2px solid #e8f5e9;
+        border-radius: 15px;
+        font-size: 1rem;
+        transition: all 0.3s;
+        background: #f9f9f9;
     }
 
-    h2[b-k3kfxrbjya] {
-        font-size: 1rem;
+        [b-k3kfxrbjya] .form-floating input:focus {
+            border-color: #4caf50;
+            outline: none;
+            background: white;
+        }
+
+    [b-k3kfxrbjya] .form-floating label {
+        color: #558b2f;
+        padding-left: 10px;
+        font-weight: 500;
+    }
+
+/* Кнопка */
+[b-k3kfxrbjya] button[type="submit"] {
+    width: 100%;
+    padding: 15px;
+    background: #2e7d32;
+    color: white;
+    border: none;
+    border-radius: 15px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 10px;
+}
+
+    [b-k3kfxrbjya] button[type="submit"]:hover {
+        background: #1b5e20;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(46, 125, 50, 0.3);
+    }
+
+/* Сообщения валидации */
+[b-k3kfxrbjya] .validation-message {
+    color: #d32f2f;
+    font-size: 0.85rem;
+    margin-top: 5px;
+    margin-left: 5px;
+}
+
+/* Ссылка на вход (если есть) */
+[b-k3kfxrbjya] p {
+    text-align: center;
+    margin-top: 20px;
+}
+
+    [b-k3kfxrbjya] p a {
+        color: #2e7d32;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+        [b-k3kfxrbjya] p a:hover {
+            text-decoration: underline;
+        }
+
+/* Для мобильных */
+@media (max-width: 480px) {
+    [b-k3kfxrbjya] .col-lg-8 {
+        padding: 20px 15px !important;
+    }
+
+    [b-k3kfxrbjya] h1 {
+        font-size: 2rem;
+    }
+
+    [b-k3kfxrbjya] h2 {
+        font-size: 1.5rem;
     }
 }
 /* /Components/Layout/MainLayout.razor.rz.scp.css */

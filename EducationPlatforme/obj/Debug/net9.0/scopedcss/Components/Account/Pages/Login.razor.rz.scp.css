@@ -1,0 +1,230 @@
+
+
+/* Основные стили */
+.login-container[b-kiztwhpaez] {
+    max-width: 450px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Шапка */
+.login-header[b-kiztwhpaez] {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+    .login-header h1[b-kiztwhpaez] {
+        color: #2e7d32;
+        font-size: 2.2rem;
+        margin-bottom: 10px;
+        font-weight: 600;
+    }
+
+    .login-header p[b-kiztwhpaez] {
+        color: #4caf50;
+        font-size: 1.1rem;
+    }
+
+/* Карточка входа */
+.login-card[b-kiztwhpaez] {
+    background: white;
+    border-radius: 24px;
+    padding: 35px 30px;
+    box-shadow: 0 15px 35px rgba(46, 125, 50, 0.15);
+    border: 1px solid #e8f5e9;
+}
+
+    .login-card h2[b-kiztwhpaez] {
+        color: #2e7d32;
+        font-size: 1.5rem;
+        text-align: center;
+        margin-bottom: 25px;
+        font-weight: 500;
+    }
+
+/* Сообщение об ошибке */
+.error-message[b-kiztwhpaez] {
+    background: #ffebee;
+    border: 1px solid #ef5350;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 20px;
+    color: #c62828;
+    font-size: 0.95rem;
+    text-align: center;
+}
+
+/* Группа полей */
+.form-group[b-kiztwhpaez] {
+    margin-bottom: 20px;
+}
+
+    .form-group label[b-kiztwhpaez] {
+        display: block;
+        margin-bottom: 8px;
+        color: #2e7d32;
+        font-weight: 500;
+        font-size: 0.95rem;
+    }
+
+    .form-group input[b-kiztwhpaez] {
+        width: 100%;
+        padding: 14px 16px;
+        border: 2px solid #e8f5e9;
+        border-radius: 14px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        background: #f9f9f9;
+    }
+
+        .form-group input:focus[b-kiztwhpaez] {
+            border-color: #4caf50;
+            box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.2);
+            outline: none;
+            background: white;
+        }
+
+        .form-group input[b-kiztwhpaez]::placeholder {
+            color: #a5d6a7;
+        }
+
+/* Сообщения валидации */
+.validation-message[b-kiztwhpaez] {
+    color: #d32f2f;
+    font-size: 0.85rem;
+    margin-top: 5px;
+    display: block;
+}
+
+.validation-summary[b-kiztwhpaez] {
+    background: #ffebee;
+    border: 1px solid #ef5350;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 20px;
+    color: #c62828;
+}
+
+/* Чекбокс */
+.checkbox-group[b-kiztwhpaez] {
+    margin: 20px 0;
+}
+
+.checkbox-label[b-kiztwhpaez] {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #2e7d32;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+    .checkbox-label input[type="checkbox"][b-kiztwhpaez] {
+        width: 18px;
+        height: 18px;
+        accent-color: #4caf50;
+        cursor: pointer;
+    }
+
+/* Кнопка входа */
+.login-button[b-kiztwhpaez] {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #2e7d32, #4caf50);
+    color: white;
+    border: none;
+    border-radius: 16px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 10px 0 20px 0;
+    box-shadow: 0 8px 20px rgba(46, 125, 50, 0.3);
+}
+
+    .login-button:hover[b-kiztwhpaez] {
+        background: linear-gradient(135deg, #1b5e20, #2e7d32);
+        transform: translateY(-2px);
+        box-shadow: 0 12px 25px rgba(46, 125, 50, 0.4);
+    }
+
+    .login-button:active[b-kiztwhpaez] {
+        transform: translateY(0);
+    }
+
+/* Ссылки */
+.login-links[b-kiztwhpaez] {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.link[b-kiztwhpaez] {
+    color: #4caf50;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+    .link:hover[b-kiztwhpaez] {
+        color: #2e7d32;
+        text-decoration: underline;
+    }
+
+.register-link[b-kiztwhpaez] {
+    color: #558b2f;
+    font-size: 0.95rem;
+    padding-top: 15px;
+    border-top: 1px solid #e8f5e9;
+}
+
+    .register-link a[b-kiztwhpaez] {
+        color: #2e7d32;
+        text-decoration: none;
+        font-weight: 600;
+        margin-left: 5px;
+        transition: all 0.2s ease;
+    }
+
+        .register-link a:hover[b-kiztwhpaez] {
+            color: #1b5e20;
+            text-decoration: underline;
+        }
+
+/* Адаптация для мобильных (390x844) */
+@media (max-width: 480px) {
+    .login-container[b-kiztwhpaez] {
+        padding: 10px;
+    }
+
+    .login-header h1[b-kiztwhpaez] {
+        font-size: 1.8rem;
+    }
+
+    .login-header p[b-kiztwhpaez] {
+        font-size: 1rem;
+    }
+
+    .login-card[b-kiztwhpaez] {
+        padding: 25px 20px;
+        border-radius: 20px;
+    }
+
+        .login-card h2[b-kiztwhpaez] {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+        }
+
+    .form-group input[b-kiztwhpaez] {
+        padding: 12px 14px;
+        font-size: 0.95rem;
+    }
+
+    .login-button[b-kiztwhpaez] {
+        padding: 14px;
+        font-size: 1rem;
+    }
+}
+
