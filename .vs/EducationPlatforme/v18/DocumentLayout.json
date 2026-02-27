@@ -3,44 +3,56 @@
   "WorkspaceRootPath": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{049C4978-EBA2-4C7E-A43A-4675993663D0}|EducationPlatforme\\EducationPlatforme.csproj|d:\\users\\eermo\\desktop\\educationplatforme\\educationplatforme\\components\\layout\\mainlayout.razor.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{049C4978-EBA2-4C7E-A43A-4675993663D0}|EducationPlatforme\\EducationPlatforme.csproj|solutionrelative:educationplatforme\\components\\layout\\mainlayout.razor.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{049C4978-EBA2-4C7E-A43A-4675993663D0}|EducationPlatforme\\EducationPlatforme.csproj|d:\\users\\eermo\\desktop\\educationplatforme\\educationplatforme\\components\\layout\\mainlayout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{049C4978-EBA2-4C7E-A43A-4675993663D0}|EducationPlatforme\\EducationPlatforme.csproj|solutionrelative:educationplatforme\\components\\layout\\mainlayout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{049C4978-EBA2-4C7E-A43A-4675993663D0}|EducationPlatforme\\EducationPlatforme.csproj|d:\\users\\eermo\\desktop\\educationplatforme\\educationplatforme\\components\\layout\\navmenu.razor.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{049C4978-EBA2-4C7E-A43A-4675993663D0}|EducationPlatforme\\EducationPlatforme.csproj|solutionrelative:educationplatforme\\components\\layout\\navmenu.razor.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{049C4978-EBA2-4C7E-A43A-4675993663D0}|EducationPlatforme\\EducationPlatforme.csproj|d:\\users\\eermo\\desktop\\educationplatforme\\educationplatforme\\components\\layout\\navmenu.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{049C4978-EBA2-4C7E-A43A-4675993663D0}|EducationPlatforme\\EducationPlatforme.csproj|solutionrelative:educationplatforme\\components\\layout\\navmenu.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{049C4978-EBA2-4C7E-A43A-4675993663D0}|EducationPlatforme\\EducationPlatforme.csproj|d:\\users\\eermo\\desktop\\educationplatforme\\educationplatforme\\components\\account\\pages\\login.razor.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
-      "RelativeMoniker": "D:0:0:{049C4978-EBA2-4C7E-A43A-4675993663D0}|EducationPlatforme\\EducationPlatforme.csproj|solutionrelative:educationplatforme\\components\\account\\pages\\login.razor.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{049C4978-EBA2-4C7E-A43A-4675993663D0}|EducationPlatforme\\EducationPlatforme.csproj|d:\\users\\eermo\\desktop\\educationplatforme\\educationplatforme\\components\\account\\pages\\register.razor.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
-      "RelativeMoniker": "D:0:0:{049C4978-EBA2-4C7E-A43A-4675993663D0}|EducationPlatforme\\EducationPlatforme.csproj|solutionrelative:educationplatforme\\components\\account\\pages\\register.razor.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{049C4978-EBA2-4C7E-A43A-4675993663D0}|EducationPlatforme\\EducationPlatforme.csproj|d:\\users\\eermo\\desktop\\educationplatforme\\educationplatforme\\components\\account\\pages\\register.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{049C4978-EBA2-4C7E-A43A-4675993663D0}|EducationPlatforme\\EducationPlatforme.csproj|solutionrelative:educationplatforme\\components\\account\\pages\\register.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{049C4978-EBA2-4C7E-A43A-4675993663D0}|EducationPlatforme\\EducationPlatforme.csproj|d:\\users\\eermo\\desktop\\educationplatforme\\educationplatforme\\components\\account\\pages\\login.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{049C4978-EBA2-4C7E-A43A-4675993663D0}|EducationPlatforme\\EducationPlatforme.csproj|solutionrelative:educationplatforme\\components\\account\\pages\\login.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{049C4978-EBA2-4C7E-A43A-4675993663D0}|EducationPlatforme\\EducationPlatforme.csproj|d:\\users\\eermo\\desktop\\educationplatforme\\educationplatforme\\components\\pages\\home.razor.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
-      "RelativeMoniker": "D:0:0:{049C4978-EBA2-4C7E-A43A-4675993663D0}|EducationPlatforme\\EducationPlatforme.csproj|solutionrelative:educationplatforme\\components\\pages\\home.razor.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{049C4978-EBA2-4C7E-A43A-4675993663D0}|EducationPlatforme\\EducationPlatforme.csproj|d:\\users\\eermo\\desktop\\educationplatforme\\educationplatforme\\components\\pages\\home.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{049C4978-EBA2-4C7E-A43A-4675993663D0}|EducationPlatforme\\EducationPlatforme.csproj|solutionrelative:educationplatforme\\components\\pages\\home.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{049C4978-EBA2-4C7E-A43A-4675993663D0}|EducationPlatforme\\EducationPlatforme.csproj|d:\\users\\eermo\\desktop\\educationplatforme\\educationplatforme\\components\\pages\\home.razor.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{049C4978-EBA2-4C7E-A43A-4675993663D0}|EducationPlatforme\\EducationPlatforme.csproj|solutionrelative:educationplatforme\\components\\pages\\home.razor.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{049C4978-EBA2-4C7E-A43A-4675993663D0}|EducationPlatforme\\EducationPlatforme.csproj|d:\\users\\eermo\\desktop\\educationplatforme\\educationplatforme\\components\\account\\pages\\register.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{049C4978-EBA2-4C7E-A43A-4675993663D0}|EducationPlatforme\\EducationPlatforme.csproj|solutionrelative:educationplatforme\\components\\account\\pages\\register.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{049C4978-EBA2-4C7E-A43A-4675993663D0}|EducationPlatforme\\EducationPlatforme.csproj|d:\\users\\eermo\\desktop\\educationplatforme\\educationplatforme\\components\\account\\pages\\register.razor.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{049C4978-EBA2-4C7E-A43A-4675993663D0}|EducationPlatforme\\EducationPlatforme.csproj|solutionrelative:educationplatforme\\components\\account\\pages\\register.razor.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{049C4978-EBA2-4C7E-A43A-4675993663D0}|EducationPlatforme\\EducationPlatforme.csproj|d:\\users\\eermo\\desktop\\educationplatforme\\educationplatforme\\components\\account\\pages\\login.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{049C4978-EBA2-4C7E-A43A-4675993663D0}|EducationPlatforme\\EducationPlatforme.csproj|solutionrelative:educationplatforme\\components\\account\\pages\\login.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{049C4978-EBA2-4C7E-A43A-4675993663D0}|EducationPlatforme\\EducationPlatforme.csproj|d:\\users\\eermo\\desktop\\educationplatforme\\educationplatforme\\components\\account\\pages\\login.razor.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{049C4978-EBA2-4C7E-A43A-4675993663D0}|EducationPlatforme\\EducationPlatforme.csproj|solutionrelative:educationplatforme\\components\\account\\pages\\login.razor.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{049C4978-EBA2-4C7E-A43A-4675993663D0}|EducationPlatforme\\EducationPlatforme.csproj|d:\\users\\eermo\\desktop\\educationplatforme\\educationplatforme\\wwwroot\\app.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
       "RelativeMoniker": "D:0:0:{049C4978-EBA2-4C7E-A43A-4675993663D0}|EducationPlatforme\\EducationPlatforme.csproj|solutionrelative:educationplatforme\\wwwroot\\app.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{049C4978-EBA2-4C7E-A43A-4675993663D0}|EducationPlatforme\\EducationPlatforme.csproj|d:\\users\\eermo\\desktop\\educationplatforme\\educationplatforme\\data\\enums\\orderstatus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{049C4978-EBA2-4C7E-A43A-4675993663D0}|EducationPlatforme\\EducationPlatforme.csproj|solutionrelative:educationplatforme\\data\\enums\\orderstatus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{049C4978-EBA2-4C7E-A43A-4675993663D0}|EducationPlatforme\\EducationPlatforme.csproj|d:\\users\\eermo\\desktop\\educationplatforme\\educationplatforme\\components\\account\\pages\\forgotpassword.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{049C4978-EBA2-4C7E-A43A-4675993663D0}|EducationPlatforme\\EducationPlatforme.csproj|solutionrelative:educationplatforme\\components\\account\\pages\\forgotpassword.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{049C4978-EBA2-4C7E-A43A-4675993663D0}|EducationPlatforme\\EducationPlatforme.csproj|d:\\users\\eermo\\desktop\\educationplatforme\\educationplatforme\\components\\layout\\mainlayout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{049C4978-EBA2-4C7E-A43A-4675993663D0}|EducationPlatforme\\EducationPlatforme.csproj|solutionrelative:educationplatforme\\components\\layout\\mainlayout.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{049C4978-EBA2-4C7E-A43A-4675993663D0}|EducationPlatforme\\EducationPlatforme.csproj|d:\\users\\eermo\\desktop\\educationplatforme\\educationplatforme\\data\\enums\\orderstatus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{049C4978-EBA2-4C7E-A43A-4675993663D0}|EducationPlatforme\\EducationPlatforme.csproj|solutionrelative:educationplatforme\\data\\enums\\orderstatus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{049C4978-EBA2-4C7E-A43A-4675993663D0}|EducationPlatforme\\EducationPlatforme.csproj|d:\\users\\eermo\\desktop\\educationplatforme\\educationplatforme\\components\\orders\\orderdetails.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
@@ -157,19 +169,45 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 14,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Login.razor.css",
-              "DocumentMoniker": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Components\\Account\\Pages\\Login.razor.css",
-              "RelativeDocumentMoniker": "EducationPlatforme\\Components\\Account\\Pages\\Login.razor.css",
-              "ToolTip": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Components\\Account\\Pages\\Login.razor.css",
-              "RelativeToolTip": "EducationPlatforme\\Components\\Account\\Pages\\Login.razor.css",
-              "ViewState": "AgIAAMsAAAAAAAAAAAAkwOYAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 0,
+              "Title": "MainLayout.razor.css",
+              "DocumentMoniker": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Components\\Layout\\MainLayout.razor.css",
+              "RelativeDocumentMoniker": "EducationPlatforme\\Components\\Layout\\MainLayout.razor.css",
+              "ToolTip": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Components\\Layout\\MainLayout.razor.css",
+              "RelativeToolTip": "EducationPlatforme\\Components\\Layout\\MainLayout.razor.css",
+              "ViewState": "AgIAABsBAAAAAAAAAAAqwC4BAAAVAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
-              "WhenOpened": "2026-02-26T14:18:22.809Z",
+              "WhenOpened": "2026-02-27T10:58:45.788Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "NavMenu.razor.css",
+              "DocumentMoniker": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Components\\Layout\\NavMenu.razor.css",
+              "RelativeDocumentMoniker": "EducationPlatforme\\Components\\Layout\\NavMenu.razor.css",
+              "ToolTip": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Components\\Layout\\NavMenu.razor.css",
+              "RelativeToolTip": "EducationPlatforme\\Components\\Layout\\NavMenu.razor.css",
+              "ViewState": "AgIAAJ8AAAAAAAAAAAAqwKcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-02-27T10:50:35.814Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "ForgotPassword.razor",
+              "DocumentMoniker": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Components\\Account\\Pages\\ForgotPassword.razor",
+              "RelativeDocumentMoniker": "EducationPlatforme\\Components\\Account\\Pages\\ForgotPassword.razor",
+              "ToolTip": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Components\\Account\\Pages\\ForgotPassword.razor",
+              "RelativeToolTip": "EducationPlatforme\\Components\\Account\\Pages\\ForgotPassword.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-27T10:40:33.246Z",
               "EditorCaption": ""
             },
             {
@@ -180,7 +218,7 @@
               "RelativeDocumentMoniker": "EducationPlatforme\\Components\\Pages\\Home.razor.css",
               "ToolTip": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Components\\Pages\\Home.razor.css",
               "RelativeToolTip": "EducationPlatforme\\Components\\Pages\\Home.razor.css",
-              "ViewState": "AgIAAB8BAAAAAAAAAAAkwEUBAAAWAAAAAAAAAA==",
+              "ViewState": "AgIAAOgBAAAAAAAAAAAqwBICAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
               "WhenOpened": "2026-02-26T13:31:43.061Z",
               "EditorCaption": ""
@@ -188,91 +226,19 @@
             {
               "$type": "Document",
               "DocumentIndex": 7,
-              "Title": "app.css",
-              "DocumentMoniker": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\wwwroot\\app.css",
-              "RelativeDocumentMoniker": "EducationPlatforme\\wwwroot\\app.css",
-              "ToolTip": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\wwwroot\\app.css",
-              "RelativeToolTip": "EducationPlatforme\\wwwroot\\app.css",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB8AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
-              "WhenOpened": "2026-02-26T13:17:08.643Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
               "Title": "Register.razor.css",
               "DocumentMoniker": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Components\\Account\\Pages\\Register.razor.css",
               "RelativeDocumentMoniker": "EducationPlatforme\\Components\\Account\\Pages\\Register.razor.css",
               "ToolTip": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Components\\Account\\Pages\\Register.razor.css",
               "RelativeToolTip": "EducationPlatforme\\Components\\Account\\Pages\\Register.razor.css",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAASAAAAAAAAAA==",
+              "ViewState": "AgIAAD4BAAAAAAAAAAAqwGgBAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
               "WhenOpened": "2026-02-26T13:16:18.782Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
-              "Title": "_Imports.razor",
-              "DocumentMoniker": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Components\\_Imports.razor",
-              "RelativeDocumentMoniker": "EducationPlatforme\\Components\\_Imports.razor",
-              "ToolTip": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Components\\_Imports.razor",
-              "RelativeToolTip": "EducationPlatforme\\Components\\_Imports.razor",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-02-26T12:28:10.99Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "MainLayout.razor",
-              "DocumentMoniker": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Components\\Layout\\MainLayout.razor",
-              "RelativeDocumentMoniker": "EducationPlatforme\\Components\\Layout\\MainLayout.razor",
-              "ToolTip": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Components\\Layout\\MainLayout.razor",
-              "RelativeToolTip": "EducationPlatforme\\Components\\Layout\\MainLayout.razor",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-02-26T12:22:49.621Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 18,
-              "Title": "ApplicationDbContext.cs",
-              "DocumentMoniker": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Data\\ApplicationDbContext.cs",
-              "RelativeDocumentMoniker": "EducationPlatforme\\Data\\ApplicationDbContext.cs",
-              "ToolTip": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Data\\ApplicationDbContext.cs",
-              "RelativeToolTip": "EducationPlatforme\\Data\\ApplicationDbContext.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAqwA8AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-26T11:32:30.397Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "ApplicationUser.cs",
-              "DocumentMoniker": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Data\\ApplicationUser.cs",
-              "RelativeDocumentMoniker": "EducationPlatforme\\Data\\ApplicationUser.cs",
-              "ToolTip": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Data\\ApplicationUser.cs",
-              "RelativeToolTip": "EducationPlatforme\\Data\\ApplicationUser.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAgAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-26T11:32:30.399Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 12,
-              "Title": "Course.cs",
-              "DocumentMoniker": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Data\\Course.cs",
-              "RelativeDocumentMoniker": "EducationPlatforme\\Data\\Course.cs",
-              "ToolTip": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Data\\Course.cs",
-              "RelativeToolTip": "EducationPlatforme\\Data\\Course.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-26T11:32:30.396Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 20,
+              "DocumentIndex": 23,
               "Title": "Order.cs",
               "DocumentMoniker": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Data\\Order.cs",
               "RelativeDocumentMoniker": "EducationPlatforme\\Data\\Order.cs",
@@ -284,20 +250,20 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 6,
               "Title": "Register.razor",
               "DocumentMoniker": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Components\\Account\\Pages\\Register.razor",
               "RelativeDocumentMoniker": "EducationPlatforme\\Components\\Account\\Pages\\Register.razor",
               "ToolTip": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Components\\Account\\Pages\\Register.razor",
               "RelativeToolTip": "EducationPlatforme\\Components\\Account\\Pages\\Register.razor",
-              "ViewState": "AgIAAAwAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAFoAAAAAAAAAAAAAAHcAAAAhAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-02-26T11:38:44.073Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 22,
               "Title": "FeedBack.cs",
               "DocumentMoniker": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Data\\FeedBack.cs",
               "RelativeDocumentMoniker": "EducationPlatforme\\Data\\FeedBack.cs",
@@ -309,7 +275,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 16,
               "Title": "Counter.razor",
               "DocumentMoniker": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Components\\Pages\\Counter.razor",
               "RelativeDocumentMoniker": "EducationPlatforme\\Components\\Pages\\Counter.razor",
@@ -321,7 +287,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 17,
               "Title": "Error.razor",
               "DocumentMoniker": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Components\\Pages\\Error.razor",
               "RelativeDocumentMoniker": "EducationPlatforme\\Components\\Pages\\Error.razor",
@@ -333,13 +299,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 3,
               "Title": "NavMenu.razor",
               "DocumentMoniker": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Components\\Layout\\NavMenu.razor",
               "RelativeDocumentMoniker": "EducationPlatforme\\Components\\Layout\\NavMenu.razor",
               "ToolTip": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Components\\Layout\\NavMenu.razor",
               "RelativeToolTip": "EducationPlatforme\\Components\\Layout\\NavMenu.razor",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAABEAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAjAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-02-26T11:32:30.359Z",
               "EditorCaption": ""
@@ -347,32 +313,119 @@
             {
               "$type": "Document",
               "DocumentIndex": 4,
-              "Title": "Login.razor",
-              "DocumentMoniker": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Components\\Account\\Pages\\Login.razor",
-              "RelativeDocumentMoniker": "EducationPlatforme\\Components\\Account\\Pages\\Login.razor",
-              "ToolTip": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Components\\Account\\Pages\\Login.razor",
-              "RelativeToolTip": "EducationPlatforme\\Components\\Account\\Pages\\Login.razor",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAeAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-02-26T14:11:01.552Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
               "Title": "Home.razor",
               "DocumentMoniker": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Components\\Pages\\Home.razor",
               "RelativeDocumentMoniker": "EducationPlatforme\\Components\\Pages\\Home.razor",
               "ToolTip": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Components\\Pages\\Home.razor",
               "RelativeToolTip": "EducationPlatforme\\Components\\Pages\\Home.razor",
-              "ViewState": "AgIAAHQAAAAAAAAAAAAAAIMAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAArAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-02-26T11:32:30.366Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 9,
+              "Title": "Login.razor.css",
+              "DocumentMoniker": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Components\\Account\\Pages\\Login.razor.css",
+              "RelativeDocumentMoniker": "EducationPlatforme\\Components\\Account\\Pages\\Login.razor.css",
+              "ToolTip": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Components\\Account\\Pages\\Login.razor.css",
+              "RelativeToolTip": "EducationPlatforme\\Components\\Account\\Pages\\Login.razor.css",
+              "ViewState": "AgIAALkBAAAAAAAAAAAqwPgBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-02-26T14:18:22.809Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Login.razor",
+              "DocumentMoniker": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Components\\Account\\Pages\\Login.razor",
+              "RelativeDocumentMoniker": "EducationPlatforme\\Components\\Account\\Pages\\Login.razor",
+              "ToolTip": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Components\\Account\\Pages\\Login.razor",
+              "RelativeToolTip": "EducationPlatforme\\Components\\Account\\Pages\\Login.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-26T14:11:01.552Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "MainLayout.razor",
+              "DocumentMoniker": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Components\\Layout\\MainLayout.razor",
+              "RelativeDocumentMoniker": "EducationPlatforme\\Components\\Layout\\MainLayout.razor",
+              "ToolTip": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Components\\Layout\\MainLayout.razor",
+              "RelativeToolTip": "EducationPlatforme\\Components\\Layout\\MainLayout.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-26T12:22:49.621Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Course.cs",
+              "DocumentMoniker": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Data\\Course.cs",
+              "RelativeDocumentMoniker": "EducationPlatforme\\Data\\Course.cs",
+              "ToolTip": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Data\\Course.cs",
+              "RelativeToolTip": "EducationPlatforme\\Data\\Course.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-26T11:32:30.396Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "ApplicationUser.cs",
+              "DocumentMoniker": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Data\\ApplicationUser.cs",
+              "RelativeDocumentMoniker": "EducationPlatforme\\Data\\ApplicationUser.cs",
+              "ToolTip": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Data\\ApplicationUser.cs",
+              "RelativeToolTip": "EducationPlatforme\\Data\\ApplicationUser.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-26T11:32:30.399Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "ApplicationDbContext.cs",
+              "DocumentMoniker": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Data\\ApplicationDbContext.cs",
+              "RelativeDocumentMoniker": "EducationPlatforme\\Data\\ApplicationDbContext.cs",
+              "ToolTip": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Data\\ApplicationDbContext.cs",
+              "RelativeToolTip": "EducationPlatforme\\Data\\ApplicationDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAqwA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-26T11:32:30.397Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "app.css",
+              "DocumentMoniker": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\wwwroot\\app.css",
+              "RelativeDocumentMoniker": "EducationPlatforme\\wwwroot\\app.css",
+              "ToolTip": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\wwwroot\\app.css",
+              "RelativeToolTip": "EducationPlatforme\\wwwroot\\app.css",
+              "ViewState": "AgIAAOUCAAAAAAAAAAAqwP0CAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-02-26T13:17:08.643Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "_Imports.razor",
+              "DocumentMoniker": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Components\\_Imports.razor",
+              "RelativeDocumentMoniker": "EducationPlatforme\\Components\\_Imports.razor",
+              "ToolTip": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Components\\_Imports.razor",
+              "RelativeToolTip": "EducationPlatforme\\Components\\_Imports.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-26T12:28:10.99Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
               "Title": "App.razor",
               "DocumentMoniker": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Components\\App.razor",
               "RelativeDocumentMoniker": "EducationPlatforme\\Components\\App.razor",
@@ -384,7 +437,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 13,
               "Title": "OrderDetails.razor",
               "DocumentMoniker": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Components\\Orders\\OrderDetails.razor",
               "RelativeDocumentMoniker": "EducationPlatforme\\Components\\Orders\\OrderDetails.razor",
@@ -396,7 +449,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 12,
               "Title": "OrderStatus.cs",
               "DocumentMoniker": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Data\\Enums\\OrderStatus.cs",
               "RelativeDocumentMoniker": "EducationPlatforme\\Data\\Enums\\OrderStatus.cs",
@@ -408,7 +461,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 18,
               "Title": "Routes.razor",
               "DocumentMoniker": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Components\\Routes.razor",
               "RelativeDocumentMoniker": "EducationPlatforme\\Components\\Routes.razor",
@@ -420,7 +473,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 22,
+              "DocumentIndex": 25,
               "Title": "Program.cs",
               "DocumentMoniker": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Program.cs",
               "RelativeDocumentMoniker": "EducationPlatforme\\Program.cs",
@@ -432,7 +485,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 28,
+              "DocumentIndex": 31,
               "Title": "OrderCreateSuccess.razor",
               "DocumentMoniker": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Components\\Orders\\OrderCreateSuccess.razor",
               "RelativeDocumentMoniker": "EducationPlatforme\\Components\\Orders\\OrderCreateSuccess.razor",
@@ -444,7 +497,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 23,
+              "DocumentIndex": 26,
               "Title": "PaymentType.cs",
               "DocumentMoniker": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Data\\Enums\\PaymentType.cs",
               "RelativeDocumentMoniker": "EducationPlatforme\\Data\\Enums\\PaymentType.cs",
@@ -456,7 +509,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
+              "DocumentIndex": 24,
               "Title": "MyOrders.razor",
               "DocumentMoniker": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Components\\Orders\\MyOrders.razor",
               "RelativeDocumentMoniker": "EducationPlatforme\\Components\\Orders\\MyOrders.razor",
@@ -468,7 +521,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 27,
+              "DocumentIndex": 30,
               "Title": "OrdersAdmin.razor",
               "DocumentMoniker": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Components\\Orders\\OrdersAdmin.razor",
               "RelativeDocumentMoniker": "EducationPlatforme\\Components\\Orders\\OrdersAdmin.razor",
@@ -480,7 +533,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 24,
+              "DocumentIndex": 27,
               "Title": "Program.cs",
               "DocumentMoniker": "D:\\Users\\eermo\\AppData\\Local\\Temp\\.vsdbgsrc\\9839b6139d39f01621c1a6bb5697ba2d15978d09728417d4d0549434cd519c77\\Program.cs",
               "RelativeDocumentMoniker": "..\\..\\AppData\\Local\\Temp\\.vsdbgsrc\\9839b6139d39f01621c1a6bb5697ba2d15978d09728417d4d0549434cd519c77\\Program.cs",
@@ -493,7 +546,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 26,
+              "DocumentIndex": 29,
               "Title": "EnumExtensions.cs",
               "DocumentMoniker": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Extensions\\EnumExtensions.cs",
               "RelativeDocumentMoniker": "EducationPlatforme\\Extensions\\EnumExtensions.cs",
@@ -505,7 +558,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 25,
+              "DocumentIndex": 28,
               "Title": "EducationPlatforme.csproj",
               "DocumentMoniker": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\EducationPlatforme.csproj",
               "RelativeDocumentMoniker": "EducationPlatforme\\EducationPlatforme.csproj",
@@ -517,7 +570,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 29,
+              "DocumentIndex": 32,
               "Title": "OrderCreate.razor",
               "DocumentMoniker": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Components\\Orders\\OrderCreate.razor",
               "RelativeDocumentMoniker": "EducationPlatforme\\Components\\Orders\\OrderCreate.razor",
@@ -529,7 +582,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 30,
+              "DocumentIndex": 33,
               "Title": "FeedBacksView.razor",
               "DocumentMoniker": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Components\\FeedBacks\\FeedBacksView.razor",
               "RelativeDocumentMoniker": "EducationPlatforme\\Components\\FeedBacks\\FeedBacksView.razor",
@@ -541,7 +594,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 31,
+              "DocumentIndex": 34,
               "Title": "FeedBackSuccess.razor",
               "DocumentMoniker": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Components\\FeedBacks\\FeedBackSuccess.razor",
               "RelativeDocumentMoniker": "EducationPlatforme\\Components\\FeedBacks\\FeedBackSuccess.razor",
@@ -553,7 +606,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 32,
+              "DocumentIndex": 35,
               "Title": "FeedBackCreate.razor",
               "DocumentMoniker": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Components\\FeedBacks\\FeedBackCreate.razor",
               "RelativeDocumentMoniker": "EducationPlatforme\\Components\\FeedBacks\\FeedBackCreate.razor",
@@ -565,7 +618,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 33,
+              "DocumentIndex": 36,
               "Title": "CreateCourse.razor",
               "DocumentMoniker": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Components\\Courses\\CreateCourse.razor",
               "RelativeDocumentMoniker": "EducationPlatforme\\Components\\Courses\\CreateCourse.razor",
@@ -577,7 +630,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 34,
+              "DocumentIndex": 37,
               "Title": "CourseCatalog.razor",
               "DocumentMoniker": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Components\\Courses\\CourseCatalog.razor",
               "RelativeDocumentMoniker": "EducationPlatforme\\Components\\Courses\\CourseCatalog.razor",
@@ -589,7 +642,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 36,
+              "DocumentIndex": 39,
               "Title": "appsettings.json",
               "DocumentMoniker": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\appsettings.json",
               "RelativeDocumentMoniker": "EducationPlatforme\\appsettings.json",
@@ -601,7 +654,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 35,
+              "DocumentIndex": 38,
               "Title": "ApplicationDbContextModelSnapshot.cs",
               "DocumentMoniker": "D:\\Users\\eermo\\Desktop\\EducationPlatforme\\EducationPlatforme\\Data\\Migrations\\ApplicationDbContextModelSnapshot.cs",
               "RelativeDocumentMoniker": "EducationPlatforme\\Data\\Migrations\\ApplicationDbContextModelSnapshot.cs",

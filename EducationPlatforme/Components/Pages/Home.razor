@@ -1,44 +1,85 @@
 ﻿@page "/"
 @page "/home"
+@implements IDisposable
 
-<PageTitle>Главная | EducationPlatform</PageTitle>
+<PageTitle>Главная | Корочки.есть</PageTitle>
 
 <div class="home-container">
-    <!-- Герой секция с приветствием -->
+    <!-- Герой секция по центру -->
     <section class="hero-section">
-        <h1 class="hero-title"> Карточки.есть</h1>
+        <h1 class="hero-title">Корочки.есть</h1>
         <p class="hero-subtitle">Образовательная платформа для вашего роста</p>
     </section>
 
-    <!-- Слайдер -->
+    <!-- Слайдер по центру -->
     <section class="slider-section">
         <h2 class="section-title">Наши возможности</h2>
 
-        <div class="slider-container">
-            <button class="slider-btn prev" @onclick="PrevSlide">←</button>
-
-            <div class="slider">
-                @foreach (var image in images)
-                {
-                    <div class="slide @(image.Id == currentSlide ? "active" : "")">
-                        <img src="@image.Url" alt="@image.Alt" />
+        <div class="slider-wrapper">
+            <div class="slider-container">
+                <!-- Окно слайдера -->
+                <div class="slider-window">
+                    <!-- Слайд 1 -->
+                    <div class="slider-slide" data-index="0">
+                        <img src="/images/slide1.jpg"
+                             alt="Слайд 1"
+                             class="slide-image"
+                             onerror="this.src='https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400&q=80';">
                         <div class="slide-caption">
-                            <h3>@image.Title</h3>
-                            <p>@image.Description</p>
+                            <h3>Качественное образование</h3>
+                            <p>Лучшие курсы от профессионалов</p>
                         </div>
                     </div>
-                }
+
+                    <!-- Слайд 2 -->
+                    <div class="slider-slide" data-index="1">
+                        <img src="/images/slide2.jpg"
+                             alt="Слайд 2"
+                             class="slide-image"
+                             onerror="this.src='https://images.unsplash.com/photo-1531482615713-2afd69097998?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400&q=80';">
+                        <div class="slide-caption">
+                            <h3>Удобный формат</h3>
+                            <p>Учитесь из любой точки мира</p>
+                        </div>
+                    </div>
+
+                    <!-- Слайд 3 -->
+                    <div class="slider-slide" data-index="2">
+                        <img src="/images/slide3.jpg"
+                             alt="Слайд 3"
+                             class="slide-image"
+                             onerror="this.src='https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400&q=80';">
+                        <div class="slide-caption">
+                            <h3>Сертификация</h3>
+                            <p>Подтвердите свои знания</p>
+                        </div>
+                    </div>
+
+                    <!-- Слайд 4 -->
+                    <div class="slider-slide" data-index="3">
+                        <img src="/images/slide4.jpg"
+                             alt="Слайд 4"
+                             class="slide-image"
+                             onerror="this.src='https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400&q=80';">
+                        <div class="slide-caption">
+                            <h3>Сообщество</h3>
+                            <p>Общайтесь с единомышленниками</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Кнопки -->
+                <button class="slider-btn prev-btn" id="prevBtn">←</button>
+                <button class="slider-btn next-btn" id="nextBtn">→</button>
             </div>
 
-            <button class="slider-btn next" @onclick="NextSlide">→</button>
-        </div>
-
-        <!-- Индикаторы слайдов (точки) -->
-        <div class="slider-dots">
-            @for (int i = 0; i < images.Count; i++)
-            {
-                <span class="dot @(i == currentSlide ? "active" : "")" @onclick="() => GoToSlide(i)"></span>
-            }
+            <!-- Точки ПОД фото (вынесены за пределы slider-container) -->
+            <div class="slider-dots">
+                <span class="dot active" data-index="0"></span>
+                <span class="dot" data-index="1"></span>
+                <span class="dot" data-index="2"></span>
+                <span class="dot" data-index="3"></span>
+            </div>
         </div>
     </section>
 
@@ -82,80 +123,64 @@
 </div>
 
 @code {
-    private int currentSlide = 0;
-    private Timer? timer;
-    private List<SlideImage> images = new()
-    {
-        new SlideImage
-        {
-            Id = 0,
-            Url = "/images/eeee.jpg",
-            Alt = "Образование",
-            Title = "Качественное образование",
-            Description = "Лучшие курсы от профессионалов"
-        },
-        new SlideImage
-        {
-            Id = 1,
-            Url = "/images/qqq.jpg",
-            Alt = "Онлайн обучение",
-            Title = "Удобный формат",
-            Description = "Учитесь из любой точки мира"
-        },
-        new SlideImage
-        {
-            Id = 2,
-            Url = "/images/rrrr.jpg",
-            Alt = "Сертификаты",
-            Title = "Сертификация",
-            Description = "Подтвердите свои знания"
-        },
-        new SlideImage
-        {
-            Id = 3,
-            Url = "/images/.jpg",
-            Alt = "Сообщество",
-            Title = "Сообщество",
-            Description = "Общайтесь с единомышленниками"
-        }
-    };
-
-    protected override void OnInitialized()
-    {
-        // Запускаем таймер для автоматической смены слайдов каждые 3 секунды
-        timer = new Timer(_ =>
-        {
-            NextSlide();
-            InvokeAsync(StateHasChanged);
-        }, null, 3000, 3000);
-    }
-
-    private void NextSlide()
-    {
-        currentSlide = (currentSlide + 1) % images.Count;
-    }
-
-    private void PrevSlide()
-    {
-        currentSlide = (currentSlide - 1 + images.Count) % images.Count;
-    }
-
-    private void GoToSlide(int index)
-    {
-        currentSlide = index;
-    }
-
-    public void Dispose()
-    {
-        timer?.Dispose();
-    }
-
-    private class SlideImage
-    {
-        public int Id { get; set; }
-        public string Url { get; set; } = "";
-        public string Alt { get; set; } = "";
-        public string Title { get; set; } = "";
-        public string Description { get; set; } = "";
-    }
+    public void Dispose() { }
 }
+
+<script>
+    (function() {
+        console.log("Скрипт слайдера загружен");
+
+        function initSlider() {
+            const slides = document.querySelectorAll('.slider-slide');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const dots = document.querySelectorAll('.dot');
+
+            if (!slides.length) return;
+
+            let currentIndex = 0;
+
+            function showSlide(index) {
+                if (index < 0) index = slides.length - 1;
+                if (index >= slides.length) index = 0;
+
+                slides.forEach((slide, i) => {
+                    slide.style.opacity = i === index ? '1' : '0';
+                });
+
+                dots.forEach((dot, i) => {
+                    if (i === index) {
+                        dot.classList.add('active');
+                    } else {
+                        dot.classList.remove('active');
+                    }
+                });
+
+                currentIndex = index;
+                console.log('Текущий слайд:', index);
+            }
+
+            prevBtn?.addEventListener('click', () => showSlide(currentIndex - 1));
+            nextBtn?.addEventListener('click', () => showSlide(currentIndex + 1));
+
+            dots.forEach(dot => {
+                dot.addEventListener('click', (e) => {
+                    const index = parseInt(e.target.getAttribute('data-index'));
+                    showSlide(index);
+                });
+            });
+
+            // Автоматическая смена каждые 3 секунды
+            setInterval(() => showSlide(currentIndex + 1), 3000);
+
+            // Показываем первый слайд
+            showSlide(0);
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initSlider);
+        } else {
+            initSlider();
+        }
+    })();
+</script>

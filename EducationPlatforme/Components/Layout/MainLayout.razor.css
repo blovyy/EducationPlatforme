@@ -6,46 +6,93 @@
 
 main {
     flex: 1;
+    background: linear-gradient(135deg, #f8faf8, #f0f5f0);
+    min-height: 100vh;
 }
 
+/* ===== СВЕТЛЫЕ ПАСТЕЛЬНЫЕ ЦВЕТА ===== */
 .sidebar {
-    background-image: linear-gradient(180deg, rgb(5, 39, 103) 0%, #3a0647 70%);
+    background: linear-gradient(180deg, #e0f0e0, #c8ddc8) !important;
+    box-shadow: 2px 0 12px rgba(180, 210, 180, 0.15);
 }
 
 .top-row {
-    background-color: #f7f7f7;
-    border-bottom: 1px solid #d6d5d5;
+    background: linear-gradient(135deg, #e8f4e8, #d8e8d8) !important;
+    border-bottom: 1px solid #f0f8f0;
     justify-content: flex-end;
     height: 3.5rem;
     display: flex;
     align-items: center;
+    color: #4a6b4a;
+    box-shadow: 0 2px 8px rgba(180, 210, 180, 0.1);
 }
 
-    .top-row ::deep a, .top-row ::deep .btn-link {
+    .top-row ::deep a,
+    .top-row ::deep .btn-link {
         white-space: nowrap;
         margin-left: 1.5rem;
         text-decoration: none;
+        color: #3d5e3d !important;
+        font-weight: 500;
+        transition: all 0.2s ease;
+        position: relative;
+        opacity: 0.9;
+        letter-spacing: 0.3px;
     }
 
-    .top-row ::deep a:hover, .top-row ::deep .btn-link:hover {
-        text-decoration: underline;
-    }
+        .top-row ::deep a:hover,
+        .top-row ::deep .btn-link:hover {
+            text-decoration: none;
+            color: #2d4a2d !important;
+            opacity: 1;
+        }
 
-    .top-row ::deep a:first-child {
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
+        .top-row ::deep a::after,
+        .top-row ::deep .btn-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #7a9a7a;
+            transition: width 0.2s ease;
+        }
 
+        .top-row ::deep a:hover::after,
+        .top-row ::deep .btn-link:hover::after {
+            width: 100%;
+        }
+
+        .top-row ::deep a:first-child {
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+/* Мобильная версия */
 @media (max-width: 640.98px) {
     .top-row {
         justify-content: space-between;
+        background: linear-gradient(135deg, #e8f4e8, #d8e8d8) !important;
     }
 
-    .top-row ::deep a, .top-row ::deep .btn-link {
-        margin-left: 0;
-    }
+        .top-row ::deep a,
+        .top-row ::deep .btn-link {
+            margin-left: 0;
+            color: #3d5e3d;
+        }
+
+        .top-row.auth {
+            justify-content: space-between;
+        }
+
+            .top-row.auth ::deep a {
+                flex: 1;
+                text-align: center;
+            }
 }
 
+/* Десктоп версия */
 @media (min-width: 641px) {
     .page {
         flex-direction: row;
@@ -56,31 +103,70 @@ main {
         height: 100vh;
         position: sticky;
         top: 0;
+        box-shadow: 2px 0 15px rgba(180, 210, 180, 0.15);
     }
 
     .top-row {
         position: sticky;
         top: 0;
         z-index: 1;
+        padding: 0 1.5rem !important;
     }
 
-    .top-row.auth ::deep a:first-child {
-        flex: 1;
-        text-align: right;
-        width: 0;
-    }
+        .top-row.auth ::deep a:first-child {
+            flex: 1;
+            text-align: right;
+            width: 0;
+        }
 
     .top-row, article {
         padding-left: 2rem !important;
         padding-right: 1.5rem !important;
     }
+
+    article {
+        animation: fadeIn 0.4s ease;
+    }
 }
 
+/* Стили для контента */
+article {
+    padding: 20px;
+    min-height: calc(100vh - 3.5rem);
+}
+
+/* Анимации */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(-15px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Стили для ошибок */
 #blazor-error-ui {
     color-scheme: light only;
-    background: lightyellow;
+    background: #fff5f5;
+    border-top: 1px solid #ffd7d7;
     bottom: 0;
-    box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 -2px 10px rgba(255, 200, 200, 0.1);
     box-sizing: border-box;
     display: none;
     left: 0;
@@ -88,6 +174,9 @@ main {
     position: fixed;
     width: 100%;
     z-index: 1000;
+    color: #b57c7c;
+    font-weight: 400;
+    animation: slideIn 0.2s ease;
 }
 
     #blazor-error-ui .dismiss {
@@ -95,4 +184,142 @@ main {
         position: absolute;
         right: 0.75rem;
         top: 0.5rem;
+        color: #b57c7c;
+        font-weight: bold;
+        transition: all 0.2s ease;
     }
+
+        #blazor-error-ui .dismiss:hover {
+            transform: scale(1.1);
+            color: #9a5c5c;
+        }
+
+/* Стили для ссылок в sidebar */
+.sidebar .nav-link {
+    color: #3d5e3d;
+    transition: all 0.2s ease;
+    padding: 0.7rem 1rem;
+    border-left: 3px solid transparent;
+    font-weight: 400;
+    font-size: 0.95rem;
+}
+
+    .sidebar .nav-link:hover {
+        color: #2d4a2d;
+        background: rgba(255, 255, 255, 0.6);
+        border-left-color: #8ab08a;
+        transform: translateX(3px);
+    }
+
+    .sidebar .nav-link.active {
+        color: #2d4a2d;
+        background: rgba(255, 255, 255, 0.7);
+        border-left-color: #6a9a6a;
+        font-weight: 500;
+    }
+
+/* Стили для иконок в sidebar */
+.sidebar .bi {
+    margin-right: 0.75rem;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+    opacity: 0.8;
+    filter: brightness(0.9);
+}
+
+.sidebar .nav-link:hover .bi {
+    transform: scale(1.05);
+    opacity: 1;
+    filter: brightness(1);
+}
+
+/* Стили для заголовка в sidebar */
+.sidebar .navbar-brand {
+    color: #3d5e3d;
+    font-size: 1.1rem;
+    font-weight: 500;
+    padding: 1rem;
+    display: block;
+    text-align: center;
+    border-bottom: 2px solid #e0f0e0;
+    margin-bottom: 0.8rem;
+    background: rgba(255, 255, 255, 0.4);
+    letter-spacing: 0.5px;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(2px);
+}
+
+/* Стили для скролла в sidebar */
+.sidebar .nav-scrollable {
+    height: calc(100vh - 3.5rem);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #c0ddc0 #e0f0e0;
+}
+
+    .sidebar .nav-scrollable::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .sidebar .nav-scrollable::-webkit-scrollbar-track {
+        background: #e0f0e0;
+    }
+
+    .sidebar .nav-scrollable::-webkit-scrollbar-thumb {
+        background-color: #c0ddc0;
+        border-radius: 3px;
+    }
+
+        .sidebar .nav-scrollable::-webkit-scrollbar-thumb:hover {
+            background-color: #a8c8a8;
+        }
+
+/* Дополнительные элементы для sidebar */
+.sidebar .nav-group {
+    margin-top: 1rem;
+}
+
+.sidebar .nav-group-title {
+    color: #4a6b4a;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 0.5rem 1rem;
+    opacity: 0.7;
+    font-weight: 600;
+}
+
+/* Разделители в sidebar */
+.sidebar hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #c0ddc0, transparent);
+    margin: 0.5rem 0;
+}
+
+/* Светлый пастельный фон для sidebar */
+.sidebar {
+    position: relative;
+    overflow: hidden;
+}
+
+    .sidebar::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.4) 0%, transparent 50%);
+        pointer-events: none;
+    }
+
+/* Стили для footer если есть */
+.footer {
+    background: #e0f0e0;
+    color: #4a6b4a;
+    padding: 1rem;
+    text-align: center;
+    border-top: 1px solid #f0f8f0;
+    font-size: 0.9rem;
+}

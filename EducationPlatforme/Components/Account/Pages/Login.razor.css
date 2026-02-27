@@ -1,4 +1,129 @@
-﻿
+﻿/* Login.razor.css - с анимациями */
+
+/* Анимации */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    10%, 30%, 50%, 70%, 90% {
+        transform: translateX(-5px);
+    }
+
+    20%, 40%, 60%, 80% {
+        transform: translateX(5px);
+    }
+}
+
+@keyframes borderPulse {
+    0% {
+        border-color: #e8f5e9;
+    }
+
+    50% {
+        border-color: #4caf50;
+    }
+
+    100% {
+        border-color: #e8f5e9;
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
 
 /* Основные стили */
 .login-container {
@@ -6,12 +131,14 @@
     margin: 0 auto;
     padding: 20px;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    animation: fadeIn 1s ease;
 }
 
 /* Шапка */
 .login-header {
     text-align: center;
     margin-bottom: 30px;
+    animation: slideUp 1s ease;
 }
 
     .login-header h1 {
@@ -19,12 +146,42 @@
         font-size: 2.2rem;
         margin-bottom: 10px;
         font-weight: 600;
+        animation: slideUp 1s ease 0.2s both;
+        position: relative;
+        display: inline-block;
     }
 
-    .login-header p {
-        color: #4caf50;
-        font-size: 1.1rem;
+        .login-header h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #2e7d32, #4caf50);
+            animation: expandWidth 1s ease 0.5s forwards;
+        }
+
+@keyframes expandWidth {
+    from {
+        width: 0;
     }
+
+    to {
+        width: 80px;
+    }
+}
+
+.login-header h1:hover {
+    animation: pulse 1s ease;
+}
+
+.login-header p {
+    color: #4caf50;
+    font-size: 1.1rem;
+    animation: slideUp 1s ease 0.3s both;
+}
 
 /* Карточка входа */
 .login-card {
@@ -33,7 +190,14 @@
     padding: 35px 30px;
     box-shadow: 0 15px 35px rgba(46, 125, 50, 0.15);
     border: 1px solid #e8f5e9;
+    animation: scaleIn 1s ease 0.1s both;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
+
+    .login-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px rgba(46, 125, 50, 0.25);
+    }
 
     .login-card h2 {
         color: #2e7d32;
@@ -41,7 +205,20 @@
         text-align: center;
         margin-bottom: 25px;
         font-weight: 500;
+        animation: slideInLeft 0.8s ease 0.3s both;
+        position: relative;
     }
+
+        .login-card h2::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, #2e7d32, #4caf50);
+            margin: 10px auto 0;
+            border-radius: 3px;
+            animation: scaleIn 1s ease 0.6s both;
+        }
 
 /* Сообщение об ошибке */
 .error-message {
@@ -53,12 +230,27 @@
     color: #c62828;
     font-size: 0.95rem;
     text-align: center;
+    animation: shake 0.5s ease;
 }
 
 /* Группа полей */
 .form-group {
     margin-bottom: 20px;
+    animation: slideInRight 0.6s ease;
+    animation-fill-mode: both;
 }
+
+    .form-group:nth-child(1) {
+        animation-delay: 0.2s;
+    }
+
+    .form-group:nth-child(2) {
+        animation-delay: 0.3s;
+    }
+
+    .form-group:nth-child(3) {
+        animation-delay: 0.4s;
+    }
 
     .form-group label {
         display: block;
@@ -66,6 +258,7 @@
         color: #2e7d32;
         font-weight: 500;
         font-size: 0.95rem;
+        transition: all 0.3s ease;
     }
 
     .form-group input {
@@ -83,6 +276,12 @@
             box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.2);
             outline: none;
             background: white;
+            transform: translateY(-2px);
+        }
+
+        .form-group input:hover {
+            border-color: #81c784;
+            animation: borderPulse 1s ease;
         }
 
         .form-group input::placeholder {
@@ -95,6 +294,7 @@
     font-size: 0.85rem;
     margin-top: 5px;
     display: block;
+    animation: slideInRight 0.3s ease;
 }
 
 .validation-summary {
@@ -104,11 +304,13 @@
     padding: 15px;
     margin-bottom: 20px;
     color: #c62828;
+    animation: shake 0.5s ease;
 }
 
 /* Чекбокс */
 .checkbox-group {
     margin: 20px 0;
+    animation: slideInLeft 0.6s ease 0.5s both;
 }
 
 .checkbox-label {
@@ -118,14 +320,25 @@
     color: #2e7d32;
     cursor: pointer;
     font-size: 0.95rem;
+    transition: all 0.3s ease;
 }
+
+    .checkbox-label:hover {
+        color: #4caf50;
+        transform: translateX(5px);
+    }
 
     .checkbox-label input[type="checkbox"] {
         width: 18px;
         height: 18px;
         accent-color: #4caf50;
         cursor: pointer;
+        transition: all 0.3s ease;
     }
+
+        .checkbox-label input[type="checkbox"]:hover {
+            transform: scale(1.1);
+        }
 
 /* Кнопка входа */
 .login-button {
@@ -141,43 +354,80 @@
     transition: all 0.3s ease;
     margin: 10px 0 20px 0;
     box-shadow: 0 8px 20px rgba(46, 125, 50, 0.3);
+    animation: scaleIn 0.8s ease 0.6s both;
+    position: relative;
+    overflow: hidden;
 }
+
+    .login-button::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        transition: left 0.5s ease;
+    }
 
     .login-button:hover {
         background: linear-gradient(135deg, #1b5e20, #2e7d32);
-        transform: translateY(-2px);
-        box-shadow: 0 12px 25px rgba(46, 125, 50, 0.4);
+        transform: translateY(-3px);
+        box-shadow: 0 15px 30px rgba(46, 125, 50, 0.5);
     }
 
+        .login-button:hover::before {
+            left: 100%;
+        }
+
     .login-button:active {
-        transform: translateY(0);
+        transform: translateY(-1px);
+        animation: pulse 0.3s ease;
     }
 
 /* Ссылки */
 .login-links {
     text-align: center;
     margin-top: 20px;
+    animation: fadeIn 1s ease 0.7s both;
 }
 
 .link {
     color: #4caf50;
     text-decoration: none;
     font-size: 0.95rem;
-    transition: all 0.2s ease;
+    transition: all 0.3s ease;
     display: inline-block;
     margin-bottom: 15px;
+    position: relative;
 }
+
+    .link::after {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: #2e7d32;
+        transition: width 0.3s ease;
+    }
 
     .link:hover {
         color: #2e7d32;
-        text-decoration: underline;
+        transform: translateY(-2px);
     }
+
+        .link:hover::after {
+            width: 100%;
+        }
 
 .register-link {
     color: #558b2f;
     font-size: 0.95rem;
     padding-top: 15px;
     border-top: 1px solid #e8f5e9;
+    animation: slideUp 0.8s ease 0.8s both;
 }
 
     .register-link a {
@@ -185,13 +435,29 @@
         text-decoration: none;
         font-weight: 600;
         margin-left: 5px;
-        transition: all 0.2s ease;
+        transition: all 0.3s ease;
+        position: relative;
     }
+
+        .register-link a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #2e7d32;
+            transition: width 0.3s ease;
+        }
 
         .register-link a:hover {
             color: #1b5e20;
-            text-decoration: underline;
+            transform: translateX(3px);
         }
+
+            .register-link a:hover::after {
+                width: 100%;
+            }
 
 /* Адаптация для мобильных (390x844) */
 @media (max-width: 480px) {
@@ -226,5 +492,13 @@
         padding: 14px;
         font-size: 1rem;
     }
-}
 
+    /* Уменьшаем анимации на мобильных */
+    .login-card:hover {
+        transform: none;
+    }
+
+    .form-group input:hover {
+        animation: none;
+    }
+}
