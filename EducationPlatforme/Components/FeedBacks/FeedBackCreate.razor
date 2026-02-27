@@ -10,29 +10,60 @@
 @using Microsoft.AspNetCore.Authorization
 @using Microsoft.EntityFrameworkCore
 
-<h3>Оставить отзыв на курс</h3>
-<h4>@Course?.Name</h4>
+<div class="feedback-container">
+    <h3>Оставить отзыв</h3>
 
+    <h4>@Course?.Name</h4>
 
-<label class="form-label">Оцените кол-во звезд: @feedBack.Star</label>
-<input @bind="feedBack.Star" type="range" class="form-range" min="1" max="5">
+    <div class="form-card">
+        <div class="form-group">
+            <label class="form-label">Оцените курс</label>
 
-<div class="mb-3">
-    <label class="form-label">
-        Расскажите как всё прошло?
-    </label>
-    <input @bind="feedBack.Comment" type="text" class="form-control">
+            <!-- Визуальное отображение звезд -->
+            <div class="stars-display">
+                @for (int i = 1; i <= 5; i++)
+                {
+                    <span class="star-icon @(i <= feedBack.Star ? "filled" : "empty")">★</span>
+                }
+            </div>
+
+            <!-- Значение звезд -->
+            <div class="star-rating">
+                <span class="star-value">@feedBack.Star из 5 ⭐</span>
+            </div>
+
+            <!-- Ползунок -->
+            <input @bind="feedBack.Star"
+                   type="range"
+                   class="form-range"
+                   min="1"
+                   max="5"
+                   step="1">
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">
+                Расскажите как всё прошло?
+            </label>
+            <textarea @bind="feedBack.Comment"
+                      class="form-control"
+                      placeholder="Поделитесь своими впечатлениями о курсе..."></textarea>
+        </div>
+
+        <button type="button"
+                onclick="@SendFeedBackAndRedirect"
+                class="btn-submit">
+            Отправить отзыв
+        </button>
+
+        <a href="/courses/catalog" class="back-link">
+            Вернуться к курсам
+        </a>
+    </div>
 </div>
 
-<button type="button" onclick="@SendFeedBackAndRedirect"
-        class="btn btn-primary">
-    Отправь отзыв
-</button>
-
 @code {
-
     [Parameter] public int IdCourse { get; set; }
-
 
     private Course? Course;
     private FeedBack feedBack = new FeedBack();
@@ -41,7 +72,6 @@
     {
         Course = Ef.Courses.FirstOrDefault(x => x.Id == IdCourse);
     }
-
 
     public void SendFeedBackAndRedirect()
     {
@@ -54,11 +84,10 @@
             Ef.Add(feedBack);
             Ef.SaveChanges();
             NavigationManager.NavigateTo("/feedback/create/success");
-
         }
         catch (Exception ex)
         {
-
+            // Обработка ошибки
         }
     }
 }

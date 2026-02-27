@@ -10,38 +10,76 @@
 
 @attribute [Authorize]
 
-<h3>Создать заявку на обучение</h3>
+<div class="order-create-container">
+    <h3>Создать заявку</h3>
 
-@if (!string.IsNullOrEmpty(errorMsg))
-{
-    <p>Ошибка: @errorMsg</p>
-}
+    <div class="form-card">
+        @if (!string.IsNullOrEmpty(errorMsg))
+        {
+            <div class="error-message">
+                ⚠️ @errorMsg
+            </div>
+        }
 
-<select @bind="Order.CourseId" class="form-select" aria-label="Default select example">
-    <option>Не выбрано</option>
-    @foreach (var course in Ef.Courses.ToList())
-    {
-        <option value="@course.Id">@course.Name</option>
-    }
-</select>
+        <!-- Информационная карточка -->
+        <div class="info-card">
+            <div class="info-icon">ℹ️</div>
+            <div class="info-text">
+                Заполните форму, чтобы оставить заявку на обучение.
+                Мы свяжемся с вами для подтверждения.
+            </div>
+        </div>
 
-<p>Желаемая дата начала обучения</p>
-<input @bind="Order.WishStart" type="date"
-       class="form-control"
-       placeholder="name@example.com">
+        <div class="form-group">
+            <label class="form-label">
+                <span class="label-icon">📚</span> Выберите курс
+            </label>
+            <select @bind="Order.CourseId" class="form-select">
+                <option value="0">— Не выбрано —</option>
+                @foreach (var course in Ef.Courses.ToList())
+                {
+                    <option value="@course.Id">@course.Name</option>
+                }
+            </select>
+        </div>
 
-<p>Выберите способ оплаты</p>
-<select @bind="Order.PaymentType" class="form-select" aria-label="Default select example">
-    @foreach (var paymentType in Enum.GetValues<PaymentType>())
-    {
-        <option value="@paymentType">@paymentType</option>
-    }
-</select>
+        <div class="form-group">
+            <label class="form-label">
+                <span class="label-icon">📅</span> Желаемая дата начала
+            </label>
+            <input @bind="Order.WishStart"
+                   type="date"
+                   class="form-control date-input"
+                   min="@DateTime.Now.ToString("yyyy-MM-dd")" />
+            @if (Order.WishStart != default)
+            {
+                <small class="selected-value">Выбрано: @Order.WishStart.ToString("dd.MM.yyyy")</small>
+            }
+        </div>
 
-<button type="button" onclick="@SendOrderAndRedirect"
-        class="btn btn-primary">
-    Отправить заявку
-</button>
+        <div class="form-group">
+            <label class="form-label">
+                <span class="label-icon">💳</span> Способ оплаты
+            </label>
+            <select @bind="Order.PaymentType" class="form-select">
+                @foreach (var paymentType in Enum.GetValues<PaymentType>())
+                {
+                    <option value="@paymentType">@paymentType</option>
+                }
+            </select>
+        </div>
+
+        <button type="button"
+                onclick="@SendOrderAndRedirect"
+                class="btn-submit">
+            Отправить заявку
+        </button>
+
+        <a href="/orders/my" class="btn-cancel">
+            Отмена
+        </a>
+    </div>
+</div>
 
 @code {
     public Order Order = new();
@@ -54,6 +92,7 @@
             var state = AuthenticationStateProvider.GetAuthenticationStateAsync().GetAwaiter().GetResult();
             var userId = state.User.Claims.First(x => x.Type == "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier").Value;
             Order.UserId = userId;
+            
             Ef.Add(Order);
             Ef.SaveChanges();
             NavigationManager.NavigateTo("/orders/create/success");

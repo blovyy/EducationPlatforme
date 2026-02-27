@@ -174,44 +174,12 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xBcHAucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Users/eermo/Desktop/EducationPlatforme/EducationPlatforme/Components/Courses/CourseCatalog.razor]
-build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xDb3Vyc2VzXENvdXJzZUNhdGFsb2cucmF6b3I=
-build_metadata.AdditionalFiles.CssScope = 
-
-[D:/Users/eermo/Desktop/EducationPlatforme/EducationPlatforme/Components/Courses/CreateCourse.razor]
-build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xDb3Vyc2VzXENyZWF0ZUNvdXJzZS5yYXpvcg==
-build_metadata.AdditionalFiles.CssScope = 
-
-[D:/Users/eermo/Desktop/EducationPlatforme/EducationPlatforme/Components/FeedBacks/FeedBackCreate.razor]
-build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xGZWVkQmFja3NcRmVlZEJhY2tDcmVhdGUucmF6b3I=
-build_metadata.AdditionalFiles.CssScope = 
-
 [D:/Users/eermo/Desktop/EducationPlatforme/EducationPlatforme/Components/FeedBacks/FeedBackSuccess.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xGZWVkQmFja3NcRmVlZEJhY2tTdWNjZXNzLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
-[D:/Users/eermo/Desktop/EducationPlatforme/EducationPlatforme/Components/FeedBacks/FeedBacksView.razor]
-build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xGZWVkQmFja3NcRmVlZEJhY2tzVmlldy5yYXpvcg==
-build_metadata.AdditionalFiles.CssScope = 
-
-[D:/Users/eermo/Desktop/EducationPlatforme/EducationPlatforme/Components/Orders/MyOrders.razor]
-build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xPcmRlcnNcTXlPcmRlcnMucmF6b3I=
-build_metadata.AdditionalFiles.CssScope = 
-
-[D:/Users/eermo/Desktop/EducationPlatforme/EducationPlatforme/Components/Orders/OrderCreate.razor]
-build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xPcmRlcnNcT3JkZXJDcmVhdGUucmF6b3I=
-build_metadata.AdditionalFiles.CssScope = 
-
 [D:/Users/eermo/Desktop/EducationPlatforme/EducationPlatforme/Components/Orders/OrderCreateSuccess.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xPcmRlcnNcT3JkZXJDcmVhdGVTdWNjZXNzLnJhem9y
-build_metadata.AdditionalFiles.CssScope = 
-
-[D:/Users/eermo/Desktop/EducationPlatforme/EducationPlatforme/Components/Orders/OrderDetails.razor]
-build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xPcmRlcnNcT3JkZXJEZXRhaWxzLnJhem9y
-build_metadata.AdditionalFiles.CssScope = 
-
-[D:/Users/eermo/Desktop/EducationPlatforme/EducationPlatforme/Components/Orders/OrdersAdmin.razor]
-build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xPcmRlcnNcT3JkZXJzQWRtaW4ucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
 [D:/Users/eermo/Desktop/EducationPlatforme/EducationPlatforme/Components/Pages/Counter.razor]
@@ -238,6 +206,22 @@ build_metadata.AdditionalFiles.CssScope = b-kiztwhpaez
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xBY2NvdW50XFBhZ2VzXFJlZ2lzdGVyLnJhem9y
 build_metadata.AdditionalFiles.CssScope = b-k3kfxrbjya
 
+[D:/Users/eermo/Desktop/EducationPlatforme/EducationPlatforme/Components/Courses/CourseCatalog.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xDb3Vyc2VzXENvdXJzZUNhdGFsb2cucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-1g2mkrrt23
+
+[D:/Users/eermo/Desktop/EducationPlatforme/EducationPlatforme/Components/Courses/CreateCourse.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xDb3Vyc2VzXENyZWF0ZUNvdXJzZS5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-ye2au4xqer
+
+[D:/Users/eermo/Desktop/EducationPlatforme/EducationPlatforme/Components/FeedBacks/FeedBackCreate.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xGZWVkQmFja3NcRmVlZEJhY2tDcmVhdGUucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-btmz9l6fq0
+
+[D:/Users/eermo/Desktop/EducationPlatforme/EducationPlatforme/Components/FeedBacks/FeedBacksView.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xGZWVkQmFja3NcRmVlZEJhY2tzVmlldy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = b-chuhan9mzy
+
 [D:/Users/eermo/Desktop/EducationPlatforme/EducationPlatforme/Components/Layout/MainLayout.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xMYXlvdXRcTWFpbkxheW91dC5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = b-r73cznj6v7
@@ -245,6 +229,22 @@ build_metadata.AdditionalFiles.CssScope = b-r73cznj6v7
 [D:/Users/eermo/Desktop/EducationPlatforme/EducationPlatforme/Components/Layout/NavMenu.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xMYXlvdXRcTmF2TWVudS5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = b-gehpfga3qi
+
+[D:/Users/eermo/Desktop/EducationPlatforme/EducationPlatforme/Components/Orders/MyOrders.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xPcmRlcnNcTXlPcmRlcnMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-3bgvq84o6p
+
+[D:/Users/eermo/Desktop/EducationPlatforme/EducationPlatforme/Components/Orders/OrderCreate.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xPcmRlcnNcT3JkZXJDcmVhdGUucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-h1c1h46opt
+
+[D:/Users/eermo/Desktop/EducationPlatforme/EducationPlatforme/Components/Orders/OrderDetails.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xPcmRlcnNcT3JkZXJEZXRhaWxzLnJhem9y
+build_metadata.AdditionalFiles.CssScope = b-nutf9szxhs
+
+[D:/Users/eermo/Desktop/EducationPlatforme/EducationPlatforme/Components/Orders/OrdersAdmin.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xPcmRlcnNcT3JkZXJzQWRtaW4ucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = b-pryjcuq07z
 
 [D:/Users/eermo/Desktop/EducationPlatforme/EducationPlatforme/Components/Pages/Home.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xIb21lLnJhem9y

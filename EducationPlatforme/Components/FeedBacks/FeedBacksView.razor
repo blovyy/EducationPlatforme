@@ -6,30 +6,61 @@
 @inject NavigationManager NavigationManager
 @inject AuthenticationStateProvider AuthenticationStateProvider
 
-<h3>Отзывы по курсу</h3>
-<h3>@Course?.Name</h3>
-<table class="table">
-    <thead>
-        <tr>
-            <th scope="col">Пользователь</th>
-            <th scope="col">Оценка</th>
-            <th scope="col">Комментарий</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var feedBack in feedBacks)
-        {
-            <tr>
-                <td>@feedBack.User?.Email</td>
-                <td>@feedBack.Star</td>
-                <td>@feedBack.Comment</td>
-            </tr>
-        }
-    </tbody>
-</table>
+<div class="feedback-view-container">
+    <h3>Отзывы по курсу</h3>
+    <h3>@Course?.Name</h3>
+
+    @if (feedBacks.Any())
+    {
+        <!-- Статистика (опционально) -->
+        <div class="stats-card">
+            <div class="stat-item">
+                <span class="stat-value">@feedBacks.Count</span>
+                <span class="stat-label">всего отзывов</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value">@(Math.Round(feedBacks.Average(x => x.Star), 1))</span>
+                <span class="stat-label">средняя оценка</span>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th scope="col">Пользователь</th>
+                        <th scope="col">Оценка</th>
+                        <th scope="col">Комментарий</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var feedBack in feedBacks)
+                    {
+                        <tr>
+                            <td data-label="Пользователь">@feedBack.User?.Email</td>
+                            <td data-label="Оценка">@feedBack.Star</td>
+                            <td data-label="Комментарий">@feedBack.Comment</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="no-feedback">
+            <p>Пока нет отзывов на этот курс</p>
+            <p>Будьте первым, кто оставит отзыв!</p>
+        </div>
+    }
+
+    <div class="buttons-container">
+        <a href="/courses/catalog" class="btn-back">Вернуться к курсам</a>
+        <a href="/feedback/course/@IdCourse" class="btn-add-feedback">Оставить отзыв</a>
+    </div>
+</div>
 
 @code {
-
     [Parameter] public int IdCourse { get; set; }
 
     private Course? Course;
@@ -39,8 +70,11 @@
     {
         base.OnInitialized();
 
-        feedBacks = Ef.FeedBacks.Include(x => x.User)
-        .Where(x => x.CourseId == IdCourse).ToList();
+        feedBacks = Ef.FeedBacks
+            .Include(x => x.User)
+            .Where(x => x.CourseId == IdCourse)
+            .OrderByDescending(x => x.Star)
+            .ToList();
 
         Course = Ef.Courses.FirstOrDefault(x => x.Id == IdCourse);
     }

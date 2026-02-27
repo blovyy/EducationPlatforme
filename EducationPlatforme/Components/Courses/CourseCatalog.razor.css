@@ -1,0 +1,207 @@
+﻿/* CourseCatalog.razor.css */
+
+/* Анимации */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Основной контейнер */
+h3 {
+    color: #2e7d32;
+    font-size: 2.2rem;
+    text-align: center;
+    margin: 40px 0 30px 0;
+    font-weight: 600;
+    position: relative;
+    animation: fadeInUp 0.8s ease;
+}
+
+    h3::after {
+        content: '';
+        display: block;
+        width: 80px;
+        height: 4px;
+        background: linear-gradient(135deg, #2e7d32, #4caf50);
+        margin: 15px auto 0;
+        border-radius: 2px;
+        animation: scaleIn 0.8s ease 0.3s both;
+    }
+
+/* Сетка карточек */
+.courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 25px;
+    padding: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Карточка курса */
+.card {
+    background: white;
+    border: 1px solid #e8f5e9;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(46, 125, 50, 0.1);
+    transition: all 0.3s ease;
+    animation: fadeInUp 0.8s ease;
+    animation-fill-mode: both;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+    .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(46, 125, 50, 0.2);
+        border-color: #4caf50;
+    }
+
+/* Заголовок карточки */
+.card-header {
+    background: linear-gradient(135deg, #f1f8e9, #e8f5e9);
+    color: #2e7d32;
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 15px 20px;
+    border-bottom: 2px solid #c8e6c9;
+    letter-spacing: 0.5px;
+}
+
+/* Тело карточки */
+.card-body {
+    padding: 25px 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-title {
+    color: #2e7d32;
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.card-text {
+    color: #558b2f;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    flex: 1;
+}
+
+/* Кнопка */
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #2e7d32, #4caf50);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(46, 125, 50, 0.2);
+    text-align: center;
+    cursor: pointer;
+    margin-top: auto;
+}
+
+    .btn:hover {
+        background: linear-gradient(135deg, #1b5e20, #2e7d32);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(46, 125, 50, 0.3);
+    }
+
+    .btn:active {
+        transform: translateY(0);
+    }
+
+.btn-primary {
+    background: linear-gradient(135deg, #2e7d32, #4caf50);
+}
+
+/* Состояние когда нет курсов */
+.no-courses {
+    text-align: center;
+    padding: 60px 20px;
+    color: #558b2f;
+    font-size: 1.2rem;
+    background: #f9f9f9;
+    border-radius: 30px;
+    margin: 20px;
+    border: 2px dashed #c8e6c9;
+}
+
+/* Адаптация для мобильных */
+@media (max-width: 768px) {
+    h3 {
+        font-size: 1.8rem;
+        margin: 30px 0 20px 0;
+    }
+
+    .courses-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 15px;
+    }
+
+    .card-header {
+        font-size: 1rem;
+        padding: 12px 15px;
+    }
+
+    .card-body {
+        padding: 20px 15px;
+    }
+
+    .card-title {
+        font-size: 1.3rem;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 480px) {
+    h3 {
+        font-size: 1.5rem;
+    }
+
+    .courses-grid {
+        padding: 10px;
+    }
+
+    .card {
+        border-radius: 20px;
+    }
+
+    .card-title {
+        font-size: 1.2rem;
+    }
+}

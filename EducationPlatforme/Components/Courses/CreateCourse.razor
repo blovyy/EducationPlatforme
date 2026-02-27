@@ -7,29 +7,44 @@
 
 @attribute [Authorize(Roles = "admin")]
 
-<h3>Создать курс</h3>
+<div class="create-course-container">
+    <h3> Создать курс</h3>
 
-@if (!string.IsNullOrEmpty(msgError))
-{
-    <p>Ошибка при создании курса: @msgError</p>
-}
+    <div class="form-card">
+        @if (!string.IsNullOrEmpty(msgError))
+        {
+            <div class="error-message">
+                @msgError
+            </div>
+        }
 
-<InputText @bind-Value="Course.Name" class="form-control"
-           placeholder="Название курса" />
+        <div class="form-group field-icon name">
+            <label class="form-label">Название курса</label>
+            <InputText @bind-Value="Course.Name"
+                       class="form-control"
+                       placeholder="Введите название курса" />
+        </div>
 
-<InputText @bind-Value="Course.Description" class="form-control"
-           aria-required="true"
-           placeholder="Описание курса" />
+        <div class="form-group field-icon description">
+            <label class="form-label">Описание курса</label>
+            <InputText @bind-Value="Course.Description"
+                       class="form-control"
+                       placeholder="Опишите содержание курса" />
+        </div>
 
-<button onclick="@CreateAndRedirect"
-        class="w-100 btn btn-lg btn-primary">
-    Создать курс
-</button>
+        <button onclick="@CreateAndRedirect"
+                class="btn-create">
+            ➕ Создать курс
+        </button>
+
+        <a href="/courses/catalog" class="back-link">
+            Вернуться к каталогу
+        </a>
+    </div>
+</div>
 
 @code {
-
     public Course Course = new();
-
     private string msgError = string.Empty;
 
     public void CreateAndRedirect()

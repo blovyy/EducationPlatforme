@@ -7,116 +7,141 @@
 
 @inject ApplicationDbContext Ef
 
-<h3>Карточка заявки № @Order?.Id</h3>
+<div class="order-details-container">
+    <h3>Карточка заявки № @Order?.Id</h3>
 
-<div class="mb-3">
-    <label class="form-label">
-        Фамилия
-    </label>
-    <input @bind="Order.User.Family" type="text" readonly class="form-control">
+    <div class="details-card">
+        <!-- Информационная карточка -->
+        <div class="info-header">
+            <div class="info-icon">📋</div>
+            <div class="info-title">
+                <h4>Информация о заявке</h4>
+                <p>Создана: @Order?.CreatedAt.ToString("dd.MM.yyyy HH:mm")</p>
+            </div>
+        </div>
+
+        <div class="details-grid">
+            <!-- Личные данные -->
+            <div class="details-section">
+                <h5 class="section-title">👤 Личные данные</h5>
+
+                <div class="detail-item">
+                    <label class="detail-label">Фамилия</label>
+                    <input @bind="Order.User.Family" type="text" readonly class="detail-input" />
+                </div>
+
+                <div class="detail-item">
+                    <label class="detail-label">Имя</label>
+                    <input @bind="Order.User.Name" type="text" readonly class="detail-input" />
+                </div>
+
+                <div class="detail-item">
+                    <label class="detail-label">Отчество</label>
+                    <input @bind="Order.User.Patronymic" type="text" readonly class="detail-input" />
+                </div>
+
+                <div class="detail-item">
+                    <label class="detail-label">Email</label>
+                    <input @bind="Order.User.Email" type="email" readonly class="detail-input" />
+                </div>
+
+                <div class="detail-item">
+                    <label class="detail-label">Телефон</label>
+                    <input @bind="Order.User.PhoneNumber" type="tel" readonly class="detail-input" />
+                </div>
+            </div>
+
+            <!-- Информация о курсе -->
+            <div class="details-section">
+                <h5 class="section-title">📚 Информация о курсе</h5>
+
+                <div class="detail-item">
+                    <label class="detail-label">Название курса</label>
+                    <input @bind="Order.Course.Name" type="text" readonly class="detail-input" />
+                </div>
+
+                <div class="detail-item">
+                    <label class="detail-label">Желаемая дата начала</label>
+                    <input type="text" readonly class="detail-input" value="@Order?.WishStart.ToString("dd.MM.yyyy")" />
+                </div>
+
+                <div class="detail-item">
+                    <label class="detail-label">Способ оплаты</label>
+                    <input type="text" readonly class="detail-input" value="@Order?.PaymentType" />
+                </div>
+
+                <div class="detail-item">
+                    <label class="detail-label">Дата заявки</label>
+                    <input type="text" readonly class="detail-input" value="@Order?.CreatedAt.ToString("dd.MM.yyyy HH:mm")" />
+                </div>
+            </div>
+        </div>
+
+        <!-- Статус заявки -->
+        <div class="status-section">
+            <h5 class="section-title">⚙️ Статус заявки</h5>
+
+            <div class="status-control">
+                <select @bind="Order.Status" class="status-select">
+                    @foreach (var status in Enum.GetValues<OrderStatus>())
+                    {
+                        <option value="@status">@status.GetDisplayName()</option>
+                    }
+                </select>
+
+                <button type="button" onclick="@UpdateStatus" class="btn-update">
+                    Обновить статус
+                </button>
+            </div>
+
+            @if (!string.IsNullOrEmpty(updateMessage))
+            {
+                <div class="update-message success">
+                    ✓ @updateMessage
+                </div>
+            }
+        </div>
+
+        <!-- Кнопки навигации -->
+        <div class="actions-section">
+            <a href="/orders/my" class="btn-back">← Назад к заявкам</a>
+        </div>
+    </div>
 </div>
-
-<div class="mb-3">
-    <label class="form-label">
-        Имя
-    </label>
-    <input @bind="Order.User.Name" type="text" readonly class="form-control">
-</div>
-
-<div class="mb-3">
-    <label class="form-label">
-        Отчество
-    </label>
-    <input @bind="Order.User.Patronymic" type="text" readonly class="form-control">
-</div>
-
-<div class="mb-3">
-    <label class="form-label">
-        Почта
-    </label>
-    <input @bind="Order.User.Email" type="text" readonly class="form-control">
-</div>
-
-<div class="mb-3">
-    <label class="form-label">
-        Номер телефона
-    </label>
-    <input @bind="Order.User.PhoneNumber" type="text" readonly class="form-control">
-</div>
-
-<div class="mb-3">
-    <label class="form-label">
-        Записанный курс
-    </label>
-    <input @bind="Order.Course.Name" type="text" readonly class="form-control">
-</div>
-
-<div class="mb-3">
-    <label class="form-label">
-        Желаемая дата начала
-    </label>
-    <input @bind="Order.WishStart" type="text" readonly class="form-control">
-</div>
-
-<div class="mb-3">
-    <label class="form-label">
-        Дата оставленной заявки
-    </label>
-    <input @bind="Order.CreatedAt" type="text" readonly class="form-control">
-</div>
-
-
-<div class="mb-3">
-    <label class="form-label">
-        Способ оплаты
-    </label>
-    <input @bind="Order.PaymentType" type="text" readonly class="form-control">
-</div>
-
-<div class="mb-3">
-    <label class="form-label">
-        Текущий статус
-    </label>
-    <select @bind="Order.Status" class="form-select" aria-label="Default select example">
-        @foreach (var status in Enum.GetValues<OrderStatus>())
-        {
-            <option value="@status">@status.GetDisplayName()</option>
-        }
-    </select>
-</div>
-
-<button type="button" onclick="@Update"
-        class="btn btn-primary">
-    Обновить заявку
-</button>
-
 
 @code {
-
     [Parameter] public int Id { get; set; }
-
     private Order? Order { get; set; }
+    private string? updateMessage { get; set; }
 
     protected override void OnInitialized()
     {
         base.OnInitialized();
 
         Order = Ef.Orders
-        .Include(x => x.User)
-        .Include(x => x.Course)
-        .FirstOrDefault(x => x.Id == Id);
+            .Include(x => x.User)
+            .Include(x => x.Course)
+            .FirstOrDefault(x => x.Id == Id);
     }
 
-    public void Update()
+    public void UpdateStatus()
     {
         try
         {
             Ef.Update(Order);
             Ef.SaveChanges();
+            updateMessage = "Статус успешно обновлен";
+
+            // Скрыть сообщение через 3 секунды
+            _ = Task.Delay(3000).ContinueWith(_ =>
+            {
+                updateMessage = null;
+                InvokeAsync(StateHasChanged);
+            });
         }
         catch (Exception ex)
         {
-
+            updateMessage = $"Ошибка: {ex.Message}";
         }
     }
 }
