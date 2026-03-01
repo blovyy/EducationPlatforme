@@ -1,37 +1,107 @@
 ﻿@page "/courses/catalog"
 @using EducationPlatforme.Data
+@using Microsoft.EntityFrameworkCore
 @rendermode InteractiveServer
-@inject ApplicationDbContext Ef
+@inject ApplicationDbContext DbContext
+@inject NavigationManager NavigationManager
+@inject AuthenticationStateProvider AuthenticationStateProvider
 
-<div class="courses-container">
-    <h3>📚 Каталог курсов</h3>
+<PageTitle>Каталог курсов | EducationPlatform</PageTitle>
 
-    @if (Ef.Courses.Any())
+<div class="catalog-container">
+    <h1 class="catalog-title">Каталог курсов</h1>
+
+    @if (courses == null)
+    {
+        <div class="loading-spinner">Загрузка курсов...</div>
+    }
+    else if (!courses.Any())
+    {
+        <div class="no-courses">Пока нет доступных курсов. Скоро они появятся!</div>
+    }
+    else
     {
         <div class="courses-grid">
-            @foreach (var course in Ef.Courses.ToList())
+            @foreach (var course in courses)
             {
-                <div class="card">
-                    <div class="card-header">
-                        Курс
+                <div class="course-card">
+                    <div class="course-content">
+                        <h3 class="course-title">@course.Name</h3>
+                        <p class="course-description">@course.Description</p>
                     </div>
-                    <div class="card-body">
-                        <h5 class="card-title">@course.Name</h5>
-                        <p class="card-text">@course.Description</p>
-                        <a href="@($"/feedback/view/{course.Id}")" class="btn btn-primary">Посмотреть отзывы</a>
+
+                    <div class="course-stats">
+                        @{
+                            var courseStats = courseStatsDict.ContainsKey(course.Id)
+                            ? courseStatsDict[course.Id]
+                            : (Rating: 0.0, Count: 0);
+                        }
+
+                        <div class="rating">
+                            <span class="rating-stars">
+                                @for (int i = 1; i <= 5; i++)
+                                {
+                                    if (i <= courseStats.Rating)
+                                    {
+                                        <span class="star filled">★</span>
+                                    }
+                                    else if (i - 0.5 <= courseStats.Rating)
+                                    {
+                                        <span class="star half">★</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="star">☆</span>
+                                    }
+                                }
+                            </span>
+                            <span class="rating-value">@courseStats.Rating.ToString("F1")</span>
+                        </div>
+
+                        <div class="reviews-count">
+                            💬 @courseStats.Count @GetReviewsWord(courseStats.Count)
+                        </div>
+                    </div>
+
+                    <div class="course-actions">
+                        <a href="/feedback/view/@course.Id" class="btn-reviews">
+                            <span>📝 Отзывы (@courseStats.Count)</span>
+                        </a>
+
+                       
                     </div>
                 </div>
             }
         </div>
     }
-    else
-    {
-        <div class="no-courses">
-            🎯 Пока нет доступных курсов
-        </div>
-    }
 </div>
 
 @code {
+    private List<Course>? courses;
+    private Dictionary<int, (double Rating, int Count)> courseStatsDict = new();
 
+    protected override async Task OnInitializedAsync()
+    {
+        courses = await DbContext.Courses.ToListAsync();
+
+        foreach (var course in courses)
+        {
+            var feedbacks = await DbContext.FeedBacks
+                .Where(f => f.CourseId == course.Id)
+                .ToListAsync();
+
+            var avgRating = feedbacks.Any() ? feedbacks.Average(f => f.Star) : 0;
+            var count = feedbacks.Count;
+
+            courseStatsDict[course.Id] = (avgRating, count);
+        }
+    }
+
+    private string GetReviewsWord(int count)
+    {
+        if (count == 0) return "нет отзывов";
+        if (count == 1) return "отзыв";
+        if (count >= 2 && count <= 4) return "отзыва";
+        return "отзывов";
+    }
 }

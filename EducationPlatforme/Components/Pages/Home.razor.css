@@ -1,6 +1,4 @@
-﻿/* Home.razor.css */
-
-/* Анимации */
+﻿/* Анимации */
 @keyframes fadeIn {
     from {
         opacity: 0;
@@ -373,66 +371,6 @@
     line-height: 1.5;
 }
 
-/* Призыв к действию - центрирование */
-.cta-section {
-    background: linear-gradient(135deg, #2e7d32, #4caf50);
-    color: white;
-    text-align: center;
-    padding: 60px 20px;
-    border-radius: 40px;
-    margin-top: 40px;
-    animation: fadeInUp 1s ease 1.3s both;
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-}
-
-    .cta-section::before {
-        content: '';
-        position: absolute;
-        top: -50%;
-        left: -50%;
-        width: 200%;
-        height: 200%;
-        background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
-        animation: shimmer 8s linear infinite;
-    }
-
-    .cta-section h2 {
-        font-size: 2.5rem;
-        margin-bottom: 15px;
-        text-align: center;
-    }
-
-    .cta-section p {
-        font-size: 1.2rem;
-        margin-bottom: 30px;
-        opacity: 0.95;
-        text-align: center;
-    }
-
-.cta-button {
-    display: inline-block;
-    background: white;
-    color: #2e7d32;
-    padding: 16px 40px;
-    border-radius: 50px;
-    font-size: 1.2rem;
-    font-weight: 600;
-    text-decoration: none;
-    transition: all 0.3s ease;
-    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
-}
-
-    .cta-button:hover {
-        background: #f1f8e9;
-        transform: translateY(-3px);
-        box-shadow: 0 15px 30px rgba(0,0,0,0.3);
-    }
-
 /* Адаптация для мобильных */
 @media (max-width: 768px) {
     .hero-title {
@@ -465,14 +403,6 @@
         grid-template-columns: repeat(2, 1fr);
         gap: 15px;
     }
-
-    .cta-section {
-        padding: 40px 20px;
-    }
-
-        .cta-section h2 {
-            font-size: 1.8rem;
-        }
 
     .slider-dots {
         margin-top: 20px;
@@ -507,15 +437,6 @@
 
     .features-grid {
         grid-template-columns: 1fr;
-    }
-
-    .cta-section h2 {
-        font-size: 1.5rem;
-    }
-
-    .cta-button {
-        padding: 14px 30px;
-        font-size: 1rem;
     }
 
     .slider-dots {

@@ -4,77 +4,99 @@
 <div class="top-row ps-3 navbar navbar-dark">
     <div class="container-fluid">
         <a class="navbar-brand" href="">Корочки.есть</a>
+        <label for="nav-toggle" class="navbar-toggler">
+            <span class="navbar-toggler-icon"></span>
+        </label>
     </div>
 </div>
 
-<input type="checkbox" title="Navigation menu" class="navbar-toggler" />
+<input type="checkbox" id="nav-toggle" class="navbar-toggler" />
 
-<div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
-    <nav class="nav flex-column">
+<div class="nav-scrollable">
+    <nav class="flex-column">
+        
+
+        <!-- Главная - видно всем -->
         <div class="nav-item px-3">
             <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
                 <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span> Главная
             </NavLink>
         </div>
 
-        <AuthorizeView Roles="admin">
-            <Authorized>
-                <div class="nav-item px-3">
-                    <NavLink class="nav-link" href="courses/create">
-                        <span class="bi bi-person-fill-nav-menu" aria-hidden="true"></span> Добавить курс
-                    </NavLink>
-                </div>
+        <!-- Каталог курсов - видно всем -->
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="/courses/catalog">
+                <span class="bi bi-book-fill-nav-menu" aria-hidden="true"></span> Каталог курсов
+            </NavLink>
+        </div>
 
-                <div class="nav-item px-3">
-                    <NavLink class="nav-link" href="orders/admin">
-                        <span class="bi bi-person-fill-nav-menu" aria-hidden="true"></span> Заявки
-                    </NavLink>
+        <!-- АДМИН-ПАНЕЛЬ (только для admin) -->
+        <AuthorizeView Roles="Admin">
+            <Authorized>
+                <div class="nav-section">
+                    <div class="nav-section-title">Управление</div>
+                    <div class="nav-item px-3">
+                        <NavLink class="nav-link" href="/courses/create">
+                            <span class="bi bi-plus-circle-fill-nav-menu" aria-hidden="true"></span> Добавить курс
+                        </NavLink>
+                    </div>
+                    <div class="nav-item px-3">
+                        <NavLink class="nav-link" href="/orders/admin">
+                            <span class="bi bi-list-check-nav-menu" aria-hidden="true"></span> Все заявки
+                        </NavLink>
+                    </div>
                 </div>
             </Authorized>
         </AuthorizeView>
 
+        <!-- ПОЛЬЗОВАТЕЛЬСКАЯ ПАНЕЛЬ (только для авторизованных) -->
         <AuthorizeView>
             <Authorized>
-                <div class="nav-item px-3">
-                    <NavLink class="nav-link" href="Account/Manage">
-                        <span class="bi bi-person-fill-nav-menu" aria-hidden="true"></span> @context.User.Identity?.Name
-                    </NavLink>
-                </div>
-
-                <div class="nav-item px-3">
-                    <form action="Account/Logout" method="post">
-                        <AntiforgeryToken />
-                        <input type="hidden" name="ReturnUrl" value="@currentUrl" />
-                        <button type="submit" class="nav-link">
-                            <span class="bi bi-arrow-bar-left-nav-menu" aria-hidden="true"></span> Выход
-                        </button>
-                    </form>
-                </div>
-
-                <div class="nav-item px-3">
-                    <NavLink class="nav-link" href="orders/my">
-                        <span class="bi bi-person-fill-nav-menu" aria-hidden="true"></span> Мои заявки на курсы
-                    </NavLink>
-                </div>
-                <div class="nav-item px-3">
-                    <NavLink class="nav-link" href="orders/create">
-                        <span class="bi bi-person-fill-nav-menu" aria-hidden="true"></span> Записаться на курс
-                    </NavLink>
+                <div class="nav-section">
+                    <div class="nav-section-title">Личный кабинет</div>
+                    <div class="nav-item px-3">
+                        <NavLink class="nav-link" href="/orders/my">
+                            <span class="bi bi-bag-fill-nav-menu" aria-hidden="true"></span> Мои заявки
+                        </NavLink>
+                    </div>
+                    <div class="nav-item px-3">
+                        <NavLink class="nav-link" href="/orders/create">
+                            <span class="bi bi-pencil-fill-nav-menu" aria-hidden="true"></span> Записаться на курс
+                        </NavLink>
+                    </div>
+                  
                 </div>
             </Authorized>
-            <NotAuthorized>
-                <div class="nav-item px-3">
-                    <NavLink class="nav-link" href="Account/Register">
-                        <span class="bi bi-person-nav-menu" aria-hidden="true"></span> Регистрация
-                    </NavLink>
-                </div>
-                <div class="nav-item px-3">
-                    <NavLink class="nav-link" href="Account/Login">
-                        <span class="bi bi-person-badge-nav-menu" aria-hidden="true"></span> Вход
-                    </NavLink>
-                </div>
-            </NotAuthorized>
         </AuthorizeView>
+
+        <!-- ВХОД/ВЫХОД для всех -->
+        <div class="nav-section">
+            <AuthorizeView>
+                <Authorized>
+                    <div class="nav-item px-3">
+                        <form action="/Account/Logout" method="post">
+                            <AntiforgeryToken />
+                            <input type="hidden" name="ReturnUrl" value="@currentUrl" />
+                            <button type="submit" class="nav-link" style="background: none; border: none; text-align: left; width: 100%;">
+                                <span class="bi bi-box-arrow-left-nav-menu" aria-hidden="true"></span> Выход
+                            </button>
+                        </form>
+                    </div>
+                </Authorized>
+                <NotAuthorized>
+                    <div class="nav-item px-3">
+                        <NavLink class="nav-link" href="/Account/Register">
+                            <span class="bi bi-person-plus-fill-nav-menu" aria-hidden="true"></span> Регистрация
+                        </NavLink>
+                    </div>
+                    <div class="nav-item px-3">
+                        <NavLink class="nav-link" href="/Account/Login">
+                            <span class="bi bi-box-arrow-in-right-nav-menu" aria-hidden="true"></span> Вход
+                        </NavLink>
+                    </div>
+                </NotAuthorized>
+            </AuthorizeView>
+        </div>
     </nav>
 </div>
 

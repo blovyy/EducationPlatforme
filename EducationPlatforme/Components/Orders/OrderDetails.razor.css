@@ -1,189 +1,142 @@
-﻿/* OrderDetails.razor.css */
-
-/* Анимации */
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
-}
-
-@keyframes slideUp {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes slideInLeft {
-    from {
-        opacity: 0;
-        transform: translateX(-20px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-/* Основной контейнер */
-.order-details-container {
+﻿.order-details-container {
     max-width: 1000px;
     margin: 0 auto;
-    padding: 20px;
-    animation: fadeIn 1s ease;
+    padding: 30px 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-/* Заголовок */
-h3 {
-    color: #2e7d32;
-    font-size: 2rem;
-    text-align: center;
-    margin: 20px 0 30px 0;
-    font-weight: 600;
-    position: relative;
-    animation: slideUp 0.8s ease;
-}
-
-    h3::after {
-        content: '';
-        display: block;
-        width: 80px;
-        height: 4px;
-        background: linear-gradient(135deg, #2e7d32, #4caf50);
-        margin: 15px auto 0;
-        border-radius: 2px;
+    .order-details-container h3 {
+        color: #2e7d32;
+        font-size: 2rem;
+        margin-bottom: 25px;
+        font-weight: 700;
+        position: relative;
+        padding-bottom: 10px;
     }
 
-/* Карточка деталей */
+        .order-details-container h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #2e7d32, #4caf50);
+            border-radius: 2px;
+        }
+
 .details-card {
     background: white;
-    border-radius: 30px;
-    padding: 35px;
-    box-shadow: 0 20px 40px rgba(46, 125, 50, 0.15);
+    border-radius: 24px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(46, 125, 50, 0.1);
     border: 1px solid #e8f5e9;
-    animation: slideUp 0.8s ease 0.1s both;
 }
 
-/* Информационный заголовок */
 .info-header {
     display: flex;
     align-items: center;
-    gap: 20px;
-    padding: 20px;
-    background: linear-gradient(135deg, #f1f8e9, #e8f5e9);
-    border-radius: 20px;
-    margin-bottom: 30px;
+    gap: 15px;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #e8f5e9;
 }
 
 .info-icon {
-    font-size: 2.5rem;
-    background: white;
-    width: 70px;
-    height: 70px;
-    border-radius: 50%;
+    font-size: 2rem;
+    background: #e8f5e9;
+    width: 60px;
+    height: 60px;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 10px 20px rgba(46, 125, 50, 0.2);
+    border-radius: 50%;
 }
 
 .info-title h4 {
     color: #2e7d32;
     font-size: 1.3rem;
-    margin-bottom: 5px;
+    margin: 0 0 5px 0;
+    font-weight: 600;
 }
 
 .info-title p {
     color: #558b2f;
+    margin: 0;
     font-size: 0.95rem;
 }
 
-/* Сетка деталей */
 .details-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 25px;
+    gap: 30px;
     margin-bottom: 30px;
 }
 
-/* Секция деталей */
 .details-section {
-    background: #f9f9f9;
-    padding: 25px;
+    background: #f8fdf8;
     border-radius: 20px;
-    border: 1px solid #e8f5e9;
-    animation: slideInLeft 0.5s ease;
-    animation-fill-mode: both;
+    padding: 20px;
+    border: 1px solid #c8e6c9;
 }
-
-    .details-section:nth-child(1) {
-        animation-delay: 0.2s;
-    }
-
-    .details-section:nth-child(2) {
-        animation-delay: 0.3s;
-    }
 
 .section-title {
     color: #2e7d32;
-    font-size: 1.2rem;
-    margin-bottom: 20px;
+    font-size: 1.1rem;
+    margin: 0 0 15px 0;
     padding-bottom: 10px;
     border-bottom: 2px solid #c8e6c9;
     font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
-/* Элемент детали */
 .detail-item {
     margin-bottom: 15px;
 }
+
+    .detail-item:last-child {
+        margin-bottom: 0;
+    }
 
 .detail-label {
     display: block;
     color: #558b2f;
     font-size: 0.85rem;
-    font-weight: 600;
     margin-bottom: 5px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
 }
 
 .detail-input {
     width: 100%;
-    padding: 12px 15px;
+    padding: 10px 15px;
     border: 2px solid #e8f5e9;
     border-radius: 12px;
-    font-size: 0.95rem;
     background: white;
-    color: #2d4a2d;
+    color: #1e3a2f;
+    font-size: 0.95rem;
     transition: all 0.3s ease;
 }
 
     .detail-input:read-only {
-        background: #f9f9f9;
-        color: #2e7d32;
-        font-weight: 500;
+        background: #f5f5f5;
+        border-color: #ddd;
+        color: #555;
         cursor: default;
     }
 
-/* Секция статуса */
+    .detail-input:focus {
+        outline: none;
+        border-color: #4caf50;
+        box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+    }
+
 .status-section {
-    background: #f1f8e9;
-    padding: 25px;
-    border-radius: 20px;
-    margin-bottom: 25px;
-    border: 1px solid #c8e6c9;
-    animation: slideUp 0.5s ease 0.4s both;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 2px solid #e8f5e9;
 }
 
 .status-control {
@@ -194,100 +147,189 @@ h3 {
 }
 
 .status-select {
-    flex: 1;
+    flex: 2;
     min-width: 250px;
-    padding: 14px 20px;
-    border: 2px solid #c8e6c9;
-    border-radius: 15px;
+    padding: 12px 20px;
+    border: 2px solid #e8f5e9;
+    border-radius: 12px;
     font-size: 1rem;
-    background: white;
     color: #2e7d32;
-    font-weight: 500;
+    background: white;
     cursor: pointer;
-    appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%232e7d32' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 20px center;
+    transition: all 0.3s ease;
 }
+
+    .status-select:hover {
+        border-color: #4caf50;
+    }
 
     .status-select:focus {
         outline: none;
-        border-color: #4caf50;
-        box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+        border-color: #2e7d32;
+        box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.1);
     }
 
-/* Кнопка обновления */
 .btn-update {
-    padding: 14px 30px;
+    flex: 1;
+    padding: 12px 25px;
     background: linear-gradient(135deg, #2e7d32, #4caf50);
     color: white;
     border: none;
-    border-radius: 15px;
+    border-radius: 50px;
     font-size: 1rem;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(46, 125, 50, 0.2);
     white-space: nowrap;
-    box-shadow: 0 5px 15px rgba(46, 125, 50, 0.3);
 }
 
     .btn-update:hover {
         background: linear-gradient(135deg, #1b5e20, #2e7d32);
         transform: translateY(-2px);
-        box-shadow: 0 8px 20px rgba(46, 125, 50, 0.4);
+        box-shadow: 0 8px 20px rgba(46, 125, 50, 0.3);
     }
 
-/* Сообщение об обновлении */
+    .btn-update:active {
+        transform: translateY(0);
+    }
+
 .update-message {
     margin-top: 15px;
     padding: 12px 20px;
+    background: #e8f5e9;
     border-radius: 12px;
-    font-size: 0.95rem;
-    animation: slideUp 0.3s ease;
+    color: #2e7d32;
+    text-align: center;
+    font-weight: 500;
+    border-left: 4px solid #2e7d32;
+    animation: slideIn 0.3s ease;
 }
 
-    .update-message.success {
-        background: #e8f5e9;
-        color: #2e7d32;
-        border-left: 4px solid #4caf50;
-    }
-
-/* Кнопка назад */
 .actions-section {
-    display: flex;
-    justify-content: center;
-    margin-top: 20px;
+    margin-top: 30px;
+    text-align: center;
 }
 
 .btn-back {
     display: inline-block;
-    padding: 12px 30px;
-    background: linear-gradient(135deg, #f5f5f5, #e0e0e0);
+    padding: 12px 35px;
+    background: #f5f5f5;
     color: #2e7d32;
-    border: 2px solid #c8e6c9;
-    border-radius: 15px;
-    font-size: 1rem;
-    font-weight: 600;
     text-decoration: none;
+    border-radius: 50px;
+    border: 2px solid #4caf50;
+    font-weight: 600;
     transition: all 0.3s ease;
 }
 
     .btn-back:hover {
-        background: linear-gradient(135deg, #e0e0e0, #d0d0d0);
-        transform: translateX(-5px);
+        background: #e8f5e9;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(46, 125, 50, 0.2);
     }
 
-/* Адаптация для мобильных */
+.loading-spinner {
+    text-align: center;
+    padding: 60px 20px;
+    color: #4caf50;
+    font-size: 1.2rem;
+}
+
+    .loading-spinner::after {
+        content: '';
+        display: block;
+        width: 50px;
+        height: 50px;
+        margin: 20px auto;
+        border: 3px solid #e8f5e9;
+        border-top-color: #4caf50;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+    }
+
+.error-message {
+    color: #d32f2f;
+    padding: 12px;
+    background: #ffebee;
+    border-radius: 12px;
+    text-align: center;
+    border-left: 4px solid #d32f2f;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Адаптивность для планшетов */
 @media (max-width: 768px) {
+    .order-details-container {
+        padding: 20px 15px;
+    }
+
+        .order-details-container h3 {
+            font-size: 1.6rem;
+        }
+
+    .details-card {
+        padding: 20px;
+    }
+
     .details-grid {
         grid-template-columns: 1fr;
+        gap: 20px;
     }
 
     .status-control {
         flex-direction: column;
     }
 
-    .status-select, .btn-update {
+    .status-select {
         width: 100%;
+    }
+
+    .btn-update {
+        width: 100%;
+    }
+
+    .info-header {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 480px) {
+    .order-details-container h3 {
+        font-size: 1.4rem;
+    }
+
+    .details-card {
+        padding: 15px;
+    }
+
+    .detail-input {
+        font-size: 0.9rem;
+        padding: 8px 12px;
+    }
+
+    .info-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
     }
 }

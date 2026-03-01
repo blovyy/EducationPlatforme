@@ -1,0 +1,504 @@
+/* Login.razor.css - с анимациями */
+
+/* Анимации */
+@keyframes fadeIn-b-kiztwhpaez {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp-b-kiztwhpaez {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInLeft-b-kiztwhpaez {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight-b-kiztwhpaez {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes scaleIn-b-kiztwhpaez {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes pulse-b-kiztwhpaez {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes shake-b-kiztwhpaez {
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    10%, 30%, 50%, 70%, 90% {
+        transform: translateX(-5px);
+    }
+
+    20%, 40%, 60%, 80% {
+        transform: translateX(5px);
+    }
+}
+
+@keyframes borderPulse-b-kiztwhpaez {
+    0% {
+        border-color: #e8f5e9;
+    }
+
+    50% {
+        border-color: #4caf50;
+    }
+
+    100% {
+        border-color: #e8f5e9;
+    }
+}
+
+@keyframes shimmer-b-kiztwhpaez {
+    0% {
+        background-position: -1000px 0;
+    }
+
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+@keyframes float-b-kiztwhpaez {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+/* Основные стили */
+.login-container[b-kiztwhpaez] {
+    max-width: 450px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    animation: fadeIn-b-kiztwhpaez 1s ease;
+}
+
+/* Шапка */
+.login-header[b-kiztwhpaez] {
+    text-align: center;
+    margin-bottom: 30px;
+    animation: slideUp-b-kiztwhpaez 1s ease;
+}
+
+    .login-header h1[b-kiztwhpaez] {
+        color: #2e7d32;
+        font-size: 2.2rem;
+        margin-bottom: 10px;
+        font-weight: 600;
+        animation: slideUp-b-kiztwhpaez 1s ease 0.2s both;
+        position: relative;
+        display: inline-block;
+    }
+
+        .login-header h1[b-kiztwhpaez]::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #2e7d32, #4caf50);
+            animation: expandWidth-b-kiztwhpaez 1s ease 0.5s forwards;
+        }
+
+@keyframes expandWidth-b-kiztwhpaez {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 80px;
+    }
+}
+
+.login-header h1:hover[b-kiztwhpaez] {
+    animation: pulse-b-kiztwhpaez 1s ease;
+}
+
+.login-header p[b-kiztwhpaez] {
+    color: #4caf50;
+    font-size: 1.1rem;
+    animation: slideUp-b-kiztwhpaez 1s ease 0.3s both;
+}
+
+/* Карточка входа */
+.login-card[b-kiztwhpaez] {
+    background: white;
+    border-radius: 24px;
+    padding: 35px 30px;
+    box-shadow: 0 15px 35px rgba(46, 125, 50, 0.15);
+    border: 1px solid #e8f5e9;
+    animation: scaleIn-b-kiztwhpaez 1s ease 0.1s both;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .login-card:hover[b-kiztwhpaez] {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px rgba(46, 125, 50, 0.25);
+    }
+
+    .login-card h2[b-kiztwhpaez] {
+        color: #2e7d32;
+        font-size: 1.5rem;
+        text-align: center;
+        margin-bottom: 25px;
+        font-weight: 500;
+        animation: slideInLeft-b-kiztwhpaez 0.8s ease 0.3s both;
+        position: relative;
+    }
+
+        .login-card h2[b-kiztwhpaez]::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, #2e7d32, #4caf50);
+            margin: 10px auto 0;
+            border-radius: 3px;
+            animation: scaleIn-b-kiztwhpaez 1s ease 0.6s both;
+        }
+
+/* Сообщение об ошибке */
+.error-message[b-kiztwhpaez] {
+    background: #ffebee;
+    border: 1px solid #ef5350;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 20px;
+    color: #c62828;
+    font-size: 0.95rem;
+    text-align: center;
+    animation: shake-b-kiztwhpaez 0.5s ease;
+}
+
+/* Группа полей */
+.form-group[b-kiztwhpaez] {
+    margin-bottom: 20px;
+    animation: slideInRight-b-kiztwhpaez 0.6s ease;
+    animation-fill-mode: both;
+}
+
+    .form-group:nth-child(1)[b-kiztwhpaez] {
+        animation-delay: 0.2s;
+    }
+
+    .form-group:nth-child(2)[b-kiztwhpaez] {
+        animation-delay: 0.3s;
+    }
+
+    .form-group:nth-child(3)[b-kiztwhpaez] {
+        animation-delay: 0.4s;
+    }
+
+    .form-group label[b-kiztwhpaez] {
+        display: block;
+        margin-bottom: 8px;
+        color: #2e7d32;
+        font-weight: 500;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+    }
+
+    .form-group input[b-kiztwhpaez] {
+        width: 100%;
+        padding: 14px 16px;
+        border: 2px solid #e8f5e9;
+        border-radius: 14px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        background: #f9f9f9;
+    }
+
+        .form-group input:focus[b-kiztwhpaez] {
+            border-color: #4caf50;
+            box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.2);
+            outline: none;
+            background: white;
+            transform: translateY(-2px);
+        }
+
+        .form-group input:hover[b-kiztwhpaez] {
+            border-color: #81c784;
+            animation: borderPulse-b-kiztwhpaez 1s ease;
+        }
+
+        .form-group input[b-kiztwhpaez]::placeholder {
+            color: #a5d6a7;
+        }
+
+/* Сообщения валидации */
+.validation-message[b-kiztwhpaez] {
+    color: #d32f2f;
+    font-size: 0.85rem;
+    margin-top: 5px;
+    display: block;
+    animation: slideInRight-b-kiztwhpaez 0.3s ease;
+}
+
+.validation-summary[b-kiztwhpaez] {
+    background: #ffebee;
+    border: 1px solid #ef5350;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 20px;
+    color: #c62828;
+    animation: shake-b-kiztwhpaez 0.5s ease;
+}
+
+/* Чекбокс */
+.checkbox-group[b-kiztwhpaez] {
+    margin: 20px 0;
+    animation: slideInLeft-b-kiztwhpaez 0.6s ease 0.5s both;
+}
+
+.checkbox-label[b-kiztwhpaez] {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #2e7d32;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+    .checkbox-label:hover[b-kiztwhpaez] {
+        color: #4caf50;
+        transform: translateX(5px);
+    }
+
+    .checkbox-label input[type="checkbox"][b-kiztwhpaez] {
+        width: 18px;
+        height: 18px;
+        accent-color: #4caf50;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+        .checkbox-label input[type="checkbox"]:hover[b-kiztwhpaez] {
+            transform: scale(1.1);
+        }
+
+/* Кнопка входа */
+.login-button[b-kiztwhpaez] {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #2e7d32, #4caf50);
+    color: white;
+    border: none;
+    border-radius: 16px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 10px 0 20px 0;
+    box-shadow: 0 8px 20px rgba(46, 125, 50, 0.3);
+    animation: scaleIn-b-kiztwhpaez 0.8s ease 0.6s both;
+    position: relative;
+    overflow: hidden;
+}
+
+    .login-button[b-kiztwhpaez]::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        transition: left 0.5s ease;
+    }
+
+    .login-button:hover[b-kiztwhpaez] {
+        background: linear-gradient(135deg, #1b5e20, #2e7d32);
+        transform: translateY(-3px);
+        box-shadow: 0 15px 30px rgba(46, 125, 50, 0.5);
+    }
+
+        .login-button:hover[b-kiztwhpaez]::before {
+            left: 100%;
+        }
+
+    .login-button:active[b-kiztwhpaez] {
+        transform: translateY(-1px);
+        animation: pulse-b-kiztwhpaez 0.3s ease;
+    }
+
+/* Ссылки */
+.login-links[b-kiztwhpaez] {
+    text-align: center;
+    margin-top: 20px;
+    animation: fadeIn-b-kiztwhpaez 1s ease 0.7s both;
+}
+
+.link[b-kiztwhpaez] {
+    color: #4caf50;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    display: inline-block;
+    margin-bottom: 15px;
+    position: relative;
+}
+
+    .link[b-kiztwhpaez]::after {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: #2e7d32;
+        transition: width 0.3s ease;
+    }
+
+    .link:hover[b-kiztwhpaez] {
+        color: #2e7d32;
+        transform: translateY(-2px);
+    }
+
+        .link:hover[b-kiztwhpaez]::after {
+            width: 100%;
+        }
+
+.register-link[b-kiztwhpaez] {
+    color: #558b2f;
+    font-size: 0.95rem;
+    padding-top: 15px;
+    border-top: 1px solid #e8f5e9;
+    animation: slideUp-b-kiztwhpaez 0.8s ease 0.8s both;
+}
+
+    .register-link a[b-kiztwhpaez] {
+        color: #2e7d32;
+        text-decoration: none;
+        font-weight: 600;
+        margin-left: 5px;
+        transition: all 0.3s ease;
+        position: relative;
+    }
+
+        .register-link a[b-kiztwhpaez]::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #2e7d32;
+            transition: width 0.3s ease;
+        }
+
+        .register-link a:hover[b-kiztwhpaez] {
+            color: #1b5e20;
+            transform: translateX(3px);
+        }
+
+            .register-link a:hover[b-kiztwhpaez]::after {
+                width: 100%;
+            }
+
+/* Адаптация для мобильных (390x844) */
+@media (max-width: 480px) {
+    .login-container[b-kiztwhpaez] {
+        padding: 10px;
+    }
+
+    .login-header h1[b-kiztwhpaez] {
+        font-size: 1.8rem;
+    }
+
+    .login-header p[b-kiztwhpaez] {
+        font-size: 1rem;
+    }
+
+    .login-card[b-kiztwhpaez] {
+        padding: 25px 20px;
+        border-radius: 20px;
+    }
+
+        .login-card h2[b-kiztwhpaez] {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+        }
+
+    .form-group input[b-kiztwhpaez] {
+        padding: 12px 14px;
+        font-size: 0.95rem;
+    }
+
+    .login-button[b-kiztwhpaez] {
+        padding: 14px;
+        font-size: 1rem;
+    }
+
+    /* Уменьшаем анимации на мобильных */
+    .login-card:hover[b-kiztwhpaez] {
+        transform: none;
+    }
+
+    .form-group input:hover[b-kiztwhpaez] {
+        animation: none;
+    }
+}

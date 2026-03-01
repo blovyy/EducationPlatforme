@@ -12,7 +12,12 @@ namespace EducationPlatforme.Data
         public int? CourseId { get; set; }
         [ForeignKey("CourseId")] public Course? Course { get; set; }
 
-        public string Comment { get; set; }
+        [Required(ErrorMessage = "Комментарий обязателен")]
+        [StringLength(1000, MinimumLength = 10, ErrorMessage = "Комментарий должен быть от 10 до 1000 символов")]
+        public string? Comment { get; set; }
+
+        [Required(ErrorMessage = "Поставьте оценку")]
+        [Range(1, 5, ErrorMessage = "Оценка должна быть от 1 до 5")]
         public int Star { get; set; }
     }
 }

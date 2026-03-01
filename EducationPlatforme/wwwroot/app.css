@@ -1,6 +1,6 @@
-/* wwwroot/css/app.css - ОБЩИЙ ДИЗАЙН ДЛЯ ВСЕГО САЙТА */
+п»ї/* wwwroot/css/app.css - РћР‘Р©РР™ Р”РР—РђР™Рќ Р”Р›РЇ Р’РЎР•Р“Рћ РЎРђР™РўРђ */
 
-/* ===== ОБЩИЕ АНИМАЦИИ ===== */
+/* ===== РћР‘Р©РР• РђРќРРњРђР¦РР ===== */
 @keyframes fadeIn {
     from {
         opacity: 0;
@@ -87,7 +87,7 @@
     }
 }
 
-/* ===== ОБЩИЕ ЦВЕТА ===== */
+/* ===== РћР‘Р©РР• Р¦Р’Р•РўРђ ===== */
 :root {
     --green-dark: #2e7d32;
     --green-medium: #4caf50;
@@ -99,7 +99,7 @@
     --shadow: rgba(46, 125, 50, 0.15);
 }
 
-/* ===== ОБЩИЕ СТИЛИ ===== */
+/* ===== РћР‘Р©РР• РЎРўРР›Р ===== */
 body {
     background: linear-gradient(135deg, var(--green-pale), var(--white));
     min-height: 100vh;
@@ -108,7 +108,7 @@ body {
     padding: 0;
 }
 
-/* ===== КОНТЕЙНЕРЫ ===== */
+/* ===== РљРћРќРўР•Р™РќР•Р Р« ===== */
 .page-container {
     max-width: 1200px;
     margin: 0 auto;
@@ -121,9 +121,9 @@ body {
     margin: 0 auto;
 }
 
-/* ===== ЗАГОЛОВКИ - ОДИНАКОВЫЕ ДЛЯ ВСЕХ СТРАНИЦ ===== */
+/* ===== Р—РђР“РћР›РћР’РљР - РћР”РРќРђРљРћР’Р«Р• Р”Р›РЇ Р’РЎР•РҐ РЎРўР РђРќРР¦ ===== */
 
-/* Главный заголовок страницы (h1) */
+/* Р“Р»Р°РІРЅС‹Р№ Р·Р°РіРѕР»РѕРІРѕРє СЃС‚СЂР°РЅРёС†С‹ (h1) */
 .page-title {
     color: var(--green-dark);
     text-align: center;
@@ -165,7 +165,7 @@ body {
     }
 }
 
-/* Второстепенный заголовок (h2) - например "Регистрация", "Вход" */
+/* Р’С‚РѕСЂРѕСЃС‚РµРїРµРЅРЅС‹Р№ Р·Р°РіРѕР»РѕРІРѕРє (h2) - РЅР°РїСЂРёРјРµСЂ "Р РµРіРёСЃС‚СЂР°С†РёСЏ", "Р’С…РѕРґ" */
 .section-title {
     color: var(--green-dark);
     text-align: center;
@@ -187,7 +187,7 @@ body {
         animation: scaleIn 0.8s ease 0.3s both;
     }
 
-/* Заголовки в карточках */
+/* Р—Р°РіРѕР»РѕРІРєРё РІ РєР°СЂС‚РѕС‡РєР°С… */
 .card-title {
     color: var(--green-dark);
     font-size: 1.8rem;
@@ -207,7 +207,7 @@ body {
         border-radius: 3px;
     }
 
-/* Подзаголовки */
+/* РџРѕРґР·Р°РіРѕР»РѕРІРєРё */
 .subtitle {
     color: var(--green-medium);
     text-align: center;
@@ -216,7 +216,7 @@ body {
     animation: slideUp 0.8s ease 0.1s both;
 }
 
-/* Заголовки секций на главной */
+/* Р—Р°РіРѕР»РѕРІРєРё СЃРµРєС†РёР№ РЅР° РіР»Р°РІРЅРѕР№ */
 .hero-title {
     color: var(--green-dark);
     font-size: 3rem;
@@ -234,7 +234,7 @@ body {
     margin: 0 auto;
 }
 
-/* ===== КАРТОЧКИ ===== */
+/* ===== РљРђР РўРћР§РљР ===== */
 .card {
     background: var(--white);
     border-radius: 30px;
@@ -250,7 +250,7 @@ body {
         box-shadow: 0 20px 40px rgba(46, 125, 50, 0.25);
     }
 
-/* ===== ПОЛЯ ВВОДА ===== */
+/* ===== РџРћР›РЇ Р’Р’РћР”Рђ ===== */
 .form-group {
     margin-bottom: 20px;
     animation: slideInRight 0.5s ease;
@@ -316,7 +316,7 @@ body {
         color: #a5d6a7;
     }
 
-/* Подсказки */
+/* РџРѕРґСЃРєР°Р·РєРё */
 .hint {
     display: block;
     margin-top: 5px;
@@ -325,7 +325,7 @@ body {
     font-size: 0.8rem;
 }
 
-/* Сообщения валидации */
+/* РЎРѕРѕР±С‰РµРЅРёСЏ РІР°Р»РёРґР°С†РёРё */
 .validation-message {
     color: var(--red-error);
     font-size: 0.85rem;
@@ -345,7 +345,7 @@ body {
     animation: shake 0.5s ease;
 }
 
-/* Чекбокс */
+/* Р§РµРєР±РѕРєСЃ */
 .checkbox-group {
     margin: 20px 0;
 }
@@ -372,7 +372,7 @@ body {
         cursor: pointer;
     }
 
-/* ===== КНОПКИ ===== */
+/* ===== РљРќРћРџРљР ===== */
 .btn {
     width: 100%;
     padding: 16px 24px;
@@ -423,7 +423,7 @@ body {
     font-size: 0.95rem;
 }
 
-/* ===== ССЫЛКИ ===== */
+/* ===== РЎРЎР«Р›РљР ===== */
 .link {
     color: var(--green-medium);
     text-decoration: none;
@@ -450,7 +450,7 @@ body {
             width: 100%;
         }
 
-/* Ссылка внизу формы */
+/* РЎСЃС‹Р»РєР° РІРЅРёР·Сѓ С„РѕСЂРјС‹ */
 .form-footer {
     text-align: center;
     margin-top: 20px;
@@ -472,7 +472,7 @@ body {
             text-decoration: underline;
         }
 
-/* ===== СООБЩЕНИЯ ===== */
+/* ===== РЎРћРћР‘Р©Р•РќРРЇ ===== */
 .alert {
     border-radius: 16px;
     padding: 15px 20px;
@@ -492,7 +492,7 @@ body {
     color: var(--green-dark);
 }
 
-/* ===== СЛАЙДЕР ===== */
+/* ===== РЎР›РђР™Р”Р•Р  ===== */
 .slider-container {
     position: relative;
     max-width: 800px;
@@ -594,7 +594,7 @@ body {
         box-shadow: 0 0 10px var(--green-medium);
     }
 
-/* ===== СЕТКА ПРЕИМУЩЕСТВ ===== */
+/* ===== РЎР•РўРљРђ РџР Р•РРњРЈР©Р•РЎРўР’ ===== */
 .features-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -653,7 +653,7 @@ body {
     line-height: 1.5;
 }
 
-/* ===== СЕКЦИЯ ПРИЗЫВА К ДЕЙСТВИЮ ===== */
+/* ===== РЎР•РљР¦РРЇ РџР РР—Р«Р’Рђ Рљ Р”Р•Р™РЎРўР’РР® ===== */
 .cta-section {
     background: linear-gradient(135deg, var(--green-dark), var(--green-medium));
     color: white;
@@ -695,7 +695,7 @@ body {
         background: var(--green-pale);
     }
 
-/* ===== АДАПТАЦИЯ ДЛЯ МОБИЛЬНЫХ ===== */
+/* ===== РђР”РђРџРўРђР¦РРЇ Р”Р›РЇ РњРћР‘РР›Р¬РќР«РҐ ===== */
 @media (max-width: 768px) {
     .page-title {
         font-size: 2.2rem;
@@ -781,3 +781,4 @@ body {
             font-size: 1.5rem;
         }
 }
+

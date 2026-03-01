@@ -6,107 +6,122 @@
 @using Microsoft.EntityFrameworkCore
 
 @inject ApplicationDbContext Ef
+@inject NavigationManager NavigationManager
 
 <div class="order-details-container">
     <h3>Карточка заявки № @Order?.Id</h3>
 
-    <div class="details-card">
-        <!-- Информационная карточка -->
-        <div class="info-header">
-            <div class="info-icon">📋</div>
-            <div class="info-title">
-                <h4>Информация о заявке</h4>
-                <p>Создана: @Order?.CreatedAt.ToString("dd.MM.yyyy HH:mm")</p>
-            </div>
-        </div>
-
-        <div class="details-grid">
-            <!-- Личные данные -->
-            <div class="details-section">
-                <h5 class="section-title">👤 Личные данные</h5>
-
-                <div class="detail-item">
-                    <label class="detail-label">Фамилия</label>
-                    <input @bind="Order.User.Family" type="text" readonly class="detail-input" />
-                </div>
-
-                <div class="detail-item">
-                    <label class="detail-label">Имя</label>
-                    <input @bind="Order.User.Name" type="text" readonly class="detail-input" />
-                </div>
-
-                <div class="detail-item">
-                    <label class="detail-label">Отчество</label>
-                    <input @bind="Order.User.Patronymic" type="text" readonly class="detail-input" />
-                </div>
-
-                <div class="detail-item">
-                    <label class="detail-label">Email</label>
-                    <input @bind="Order.User.Email" type="email" readonly class="detail-input" />
-                </div>
-
-                <div class="detail-item">
-                    <label class="detail-label">Телефон</label>
-                    <input @bind="Order.User.PhoneNumber" type="tel" readonly class="detail-input" />
+    @if (Order == null)
+    {
+        <div class="loading-spinner">Загрузка...</div>
+    }
+    else
+    {
+        <div class="details-card">
+            <!-- Информационная карточка -->
+            <div class="info-header">
+                <div class="info-icon">📋</div>
+                <div class="info-title">
+                    <h4>Информация о заявке</h4>
+                    <p>Создана: @(Order.CreatedAt.ToString("dd.MM.yyyy HH:mm"))</p>
                 </div>
             </div>
 
-            <!-- Информация о курсе -->
-            <div class="details-section">
-                <h5 class="section-title">📚 Информация о курсе</h5>
+            <div class="details-grid">
+                <!-- Личные данные -->
+                <div class="details-section">
+                    <h5 class="section-title">👤 Личные данные</h5>
 
-                <div class="detail-item">
-                    <label class="detail-label">Название курса</label>
-                    <input @bind="Order.Course.Name" type="text" readonly class="detail-input" />
-                </div>
-
-                <div class="detail-item">
-                    <label class="detail-label">Желаемая дата начала</label>
-                    <input type="text" readonly class="detail-input" value="@Order?.WishStart.ToString("dd.MM.yyyy")" />
-                </div>
-
-                <div class="detail-item">
-                    <label class="detail-label">Способ оплаты</label>
-                    <input type="text" readonly class="detail-input" value="@Order?.PaymentType" />
-                </div>
-
-                <div class="detail-item">
-                    <label class="detail-label">Дата заявки</label>
-                    <input type="text" readonly class="detail-input" value="@Order?.CreatedAt.ToString("dd.MM.yyyy HH:mm")" />
-                </div>
-            </div>
-        </div>
-
-        <!-- Статус заявки -->
-        <div class="status-section">
-            <h5 class="section-title">⚙️ Статус заявки</h5>
-
-            <div class="status-control">
-                <select @bind="Order.Status" class="status-select">
-                    @foreach (var status in Enum.GetValues<OrderStatus>())
+                    @if (Order.User != null)
                     {
-                        <option value="@status">@status.GetDisplayName()</option>
-                    }
-                </select>
+                        <div class="detail-item">
+                            <label class="detail-label">ФИО</label>
+                            <input type="text" readonly class="detail-input" value="@Order.User.FullName" />
+                        </div>
 
-                <button type="button" onclick="@UpdateStatus" class="btn-update">
-                    Обновить статус
-                </button>
+                        <div class="detail-item">
+                            <label class="detail-label">Email</label>
+                            <input type="email" readonly class="detail-input" value="@Order.User.Email" />
+                        </div>
+
+                        <div class="detail-item">
+                            <label class="detail-label">Телефон</label>
+                            <input type="tel" readonly class="detail-input" value="@Order.User.PhoneNumber" />
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="error-message">
+                            <p>❌ Данные пользователя не найдены</p>
+                            <p><small>UserId: @Order.UserId</small></p>
+                        </div>
+                    }
+                </div>
+
+                <!-- Информация о курсе -->
+                <div class="details-section">
+                    <h5 class="section-title">📚 Информация о курсе</h5>
+
+                    @if (Order.Course != null)
+                    {
+                        <div class="detail-item">
+                            <label class="detail-label">Название курса</label>
+                            <input type="text" readonly class="detail-input" value="@Order.Course.Name" />
+                        </div>
+
+                        <div class="detail-item">
+                            <label class="detail-label">Желаемая дата начала</label>
+                            <input type="text" readonly class="detail-input" value="@(Order.WishStart.ToString("dd.MM.yyyy"))" />
+                        </div>
+
+                        <div class="detail-item">
+                            <label class="detail-label">Способ оплаты</label>
+                            <input type="text" readonly class="detail-input" value="@GetPaymentTypeName(Order.PaymentType)" />
+                        </div>
+
+                        <div class="detail-item">
+                            <label class="detail-label">Дата заявки</label>
+                            <input type="text" readonly class="detail-input" value="@(Order.CreatedAt.ToString("dd.MM.yyyy HH:mm"))" />
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="error-message">❌ Данные курса не найдены</div>
+                    }
+                </div>
             </div>
 
-            @if (!string.IsNullOrEmpty(updateMessage))
-            {
-                <div class="update-message success">
-                    ✓ @updateMessage
-                </div>
-            }
-        </div>
+            <!-- Статус заявки -->
+            <div class="status-section">
+                <h5 class="section-title">⚙️ Статус заявки</h5>
 
-        <!-- Кнопки навигации -->
-        <div class="actions-section">
-            <a href="/orders/my" class="btn-back">← Назад к заявкам</a>
+                <div class="status-control">
+                    <select @bind="Order.Status" class="status-select">
+                        @foreach (var status in Enum.GetValues<OrderStatus>())
+                        {
+                            <option value="@status">@GetOrderStatusName(status)</option>
+                        }
+                    </select>
+
+                    <button type="button" @onclick="UpdateStatus" class="btn-update">
+                        Обновить статус
+                    </button>
+                </div>
+
+                @if (!string.IsNullOrEmpty(updateMessage))
+                {
+                    <div class="update-message success">
+                        ✓ @updateMessage
+                    </div>
+                }
+            </div>
+
+            <!-- Кнопки навигации -->
+            <div class="actions-section">
+                <a href="/orders/admin" class="btn-back">← Назад к заявкам</a>
+            </div>
         </div>
-    </div>
+    }
 </div>
 
 @code {
@@ -116,15 +131,39 @@
 
     protected override void OnInitialized()
     {
-        base.OnInitialized();
+        LoadOrder();
+    }
 
+    private void LoadOrder()
+    {
         Order = Ef.Orders
             .Include(x => x.User)
             .Include(x => x.Course)
             .FirstOrDefault(x => x.Id == Id);
     }
 
-    public void UpdateStatus()
+    private string GetPaymentTypeName(PaymentType paymentType)
+    {
+        return paymentType switch
+        {
+            PaymentType.Cash => "Наличными",
+            PaymentType.Transfer => "Банковский перевод",
+            _ => paymentType.ToString()
+        };
+    }
+
+    private string GetOrderStatusName(OrderStatus status)
+    {
+        return status switch
+        {
+            OrderStatus.New => "Новая",
+            OrderStatus.EduationStart => "В обучении",
+            OrderStatus.EducationFinish => "Завершена",
+            _ => status.ToString()
+        };
+    }
+
+    private void UpdateStatus()
     {
         try
         {
@@ -132,7 +171,9 @@
             Ef.SaveChanges();
             updateMessage = "Статус успешно обновлен";
 
-            // Скрыть сообщение через 3 секунды
+            LoadOrder();
+            StateHasChanged();
+
             _ = Task.Delay(3000).ContinueWith(_ =>
             {
                 updateMessage = null;

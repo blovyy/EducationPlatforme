@@ -1,10 +1,20 @@
 ﻿/* CourseCatalog.razor.css */
 
-/* Анимации */
+/* Основные анимации */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
 @keyframes fadeInUp {
     from {
         opacity: 0;
-        transform: translateY(20px);
+        transform: translateY(30px);
     }
 
     to {
@@ -13,10 +23,46 @@
     }
 }
 
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
 @keyframes scaleIn {
     from {
         opacity: 0;
-        transform: scale(0.95);
+        transform: scale(0.9);
     }
 
     to {
@@ -25,183 +71,514 @@
     }
 }
 
-/* Основной контейнер */
-h3 {
-    color: #2e7d32;
-    font-size: 2.2rem;
-    text-align: center;
-    margin: 40px 0 30px 0;
-    font-weight: 600;
-    position: relative;
-    animation: fadeInUp 0.8s ease;
-}
-
-    h3::after {
-        content: '';
-        display: block;
-        width: 80px;
-        height: 4px;
-        background: linear-gradient(135deg, #2e7d32, #4caf50);
-        margin: 15px auto 0;
-        border-radius: 2px;
-        animation: scaleIn 0.8s ease 0.3s both;
+@keyframes float {
+    0% {
+        transform: translateY(0px);
     }
 
-/* Сетка карточек */
-.courses-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-    gap: 25px;
-    padding: 20px;
-    max-width: 1400px;
-    margin: 0 auto;
-}
-
-/* Карточка курса */
-.card {
-    background: white;
-    border: 1px solid #e8f5e9;
-    border-radius: 24px;
-    overflow: hidden;
-    box-shadow: 0 10px 30px rgba(46, 125, 50, 0.1);
-    transition: all 0.3s ease;
-    animation: fadeInUp 0.8s ease;
-    animation-fill-mode: both;
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-}
-
-    .card:hover {
-        transform: translateY(-8px);
-        box-shadow: 0 20px 40px rgba(46, 125, 50, 0.2);
-        border-color: #4caf50;
+    50% {
+        transform: translateY(-5px);
     }
 
-/* Заголовок карточки */
-.card-header {
-    background: linear-gradient(135deg, #f1f8e9, #e8f5e9);
-    color: #2e7d32;
-    font-size: 1.1rem;
-    font-weight: 600;
-    padding: 15px 20px;
-    border-bottom: 2px solid #c8e6c9;
-    letter-spacing: 0.5px;
+    100% {
+        transform: translateY(0px);
+    }
 }
 
-/* Тело карточки */
-.card-body {
-    padding: 25px 20px;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-}
-
-.card-title {
-    color: #2e7d32;
-    font-size: 1.5rem;
-    margin-bottom: 15px;
-    font-weight: 600;
-}
-
-.card-text {
-    color: #558b2f;
-    font-size: 1rem;
-    line-height: 1.6;
-    margin-bottom: 20px;
-    flex: 1;
-}
-
-/* Кнопка */
-.btn {
-    display: inline-block;
-    padding: 12px 24px;
-    background: linear-gradient(135deg, #2e7d32, #4caf50);
-    color: white;
-    border: none;
-    border-radius: 50px;
-    font-size: 1rem;
-    font-weight: 500;
-    text-decoration: none;
-    transition: all 0.3s ease;
-    box-shadow: 0 5px 15px rgba(46, 125, 50, 0.2);
-    text-align: center;
-    cursor: pointer;
-    margin-top: auto;
-}
-
-    .btn:hover {
-        background: linear-gradient(135deg, #1b5e20, #2e7d32);
-        transform: translateY(-2px);
-        box-shadow: 0 8px 25px rgba(46, 125, 50, 0.3);
+@keyframes pulse {
+    0% {
+        transform: scale(1);
     }
 
-    .btn:active {
+    50% {
+        transform: scale(1.05);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
         transform: translateY(0);
     }
 
-.btn-primary {
-    background: linear-gradient(135deg, #2e7d32, #4caf50);
+    40% {
+        transform: translateY(-10px);
+    }
+
+    60% {
+        transform: translateY(-5px);
+    }
 }
 
-/* Состояние когда нет курсов */
+/* Основной контейнер */
+.catalog-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    animation: fadeIn 1s ease;
+}
+
+/* Заголовок */
+.catalog-title {
+    color: #1e3a2f;
+    font-size: 2.8rem;
+    margin-bottom: 40px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    position: relative;
+    display: inline-block;
+    animation: fadeInDown 0.8s ease;
+}
+
+    .catalog-title::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 0;
+        width: 80px;
+        height: 4px;
+        background: linear-gradient(90deg, #2e7d32, #4caf50);
+        border-radius: 4px;
+        animation: scaleIn 0.8s ease 0.3s both;
+    }
+
+/* Сетка курсов */
+.courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 30px;
+}
+
+/* Карточка курса */
+.course-card {
+    background: #ffffff;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px -8px rgba(30, 58, 47, 0.12);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(46, 125, 50, 0.1);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+    animation: fadeInUp 0.8s ease;
+    animation-fill-mode: both;
+}
+
+    /* Задержки для карточек */
+    .course-card:nth-child(1) {
+        animation-delay: 0.1s;
+    }
+
+    .course-card:nth-child(2) {
+        animation-delay: 0.2s;
+    }
+
+    .course-card:nth-child(3) {
+        animation-delay: 0.3s;
+    }
+
+    .course-card:nth-child(4) {
+        animation-delay: 0.4s;
+    }
+
+    .course-card:nth-child(5) {
+        animation-delay: 0.5s;
+    }
+
+    .course-card:nth-child(6) {
+        animation-delay: 0.6s;
+    }
+
+    .course-card:nth-child(7) {
+        animation-delay: 0.7s;
+    }
+
+    .course-card:nth-child(8) {
+        animation-delay: 0.8s;
+    }
+
+    .course-card:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 20px 40px -12px rgba(46, 125, 50, 0.25);
+        border-color: rgba(46, 125, 50, 0.3);
+    }
+
+        .course-card:hover .course-title {
+            color: #2e7d32;
+        }
+
+.course-content {
+    padding: 25px 25px 15px;
+    transition: all 0.3s ease;
+}
+
+.course-title {
+    color: #1e3a2f;
+    font-size: 1.6rem;
+    margin-bottom: 12px;
+    font-weight: 700;
+    line-height: 1.3;
+    transition: color 0.3s ease;
+    position: relative;
+    display: inline-block;
+}
+
+    .course-title::after {
+        content: '';
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(90deg, #2e7d32, #4caf50);
+        transition: width 0.3s ease;
+    }
+
+.course-card:hover .course-title::after {
+    width: 100%;
+}
+
+.course-description {
+    color: #4a6658;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    transition: color 0.3s ease;
+}
+
+.course-card:hover .course-description {
+    color: #1e3a2f;
+}
+
+/* Статистика курса */
+.course-stats {
+    padding: 15px 25px;
+    background: #f8fbf9;
+    border-top: 1px solid #e0f0e5;
+    border-bottom: 1px solid #e0f0e5;
+    transition: background 0.3s ease;
+}
+
+.course-card:hover .course-stats {
+    background: #f0f7f2;
+}
+
+.rating {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.rating-stars {
+    display: flex;
+    gap: 3px;
+    font-size: 1.1rem;
+}
+
+.star {
+    color: #d1d9d4;
+    transition: all 0.2s ease;
+}
+
+    .star.filled {
+        color: #ffb800;
+        text-shadow: 0 0 4px rgba(255, 184, 0, 0.3);
+        animation: pulse 2s infinite;
+    }
+
+    .star.half {
+        color: #ffb800;
+        opacity: 0.7;
+    }
+
+.course-card:hover .star {
+    transform: scale(1.1);
+}
+
+    .course-card:hover .star.filled {
+        animation: pulse 1s infinite;
+    }
+
+.rating-value {
+    font-weight: 600;
+    color: #1e3a2f;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+}
+
+.reviews-count {
+    color: #4a6658;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.3s ease;
+}
+
+.reviews-icon {
+    font-size: 1rem;
+    transition: transform 0.3s ease;
+}
+
+.course-card:hover .reviews-icon {
+    transform: rotate(10deg);
+}
+
+/* Действия с курсом */
+.course-actions {
+    padding: 20px 25px 25px;
+    display: flex;
+    gap: 12px;
+}
+
+.btn-reviews, .btn-enroll, .btn-login {
+    flex: 1;
+    padding: 12px 16px;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+    .btn-reviews::before, .btn-enroll::before, .btn-login::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.3);
+        transform: translate(-50%, -50%);
+        transition: width 0.6s, height 0.6s;
+    }
+
+    .btn-reviews:hover::before, .btn-enroll:hover::before, .btn-login:hover::before {
+        width: 300px;
+        height: 300px;
+    }
+
+.btn-reviews {
+    background: #f0f7f2;
+    color: #1e3a2f;
+    border: 1px solid #2e7d32;
+}
+
+    .btn-reviews:hover {
+        background: #e0f0e5;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(46, 125, 50, 0.2);
+    }
+
+.btn-enroll {
+    background: linear-gradient(135deg, #2e7d32, #1e4a2a);
+    color: white;
+    box-shadow: 0 4px 12px rgba(46, 125, 50, 0.25);
+    animation: float 3s ease-in-out infinite;
+}
+
+    .btn-enroll:hover {
+        background: linear-gradient(135deg, #1e4a2a, #0f2a1a);
+        transform: translateY(-2px) scale(1.02);
+        box-shadow: 0 8px 18px rgba(46, 125, 50, 0.35);
+        animation: none;
+    }
+
+.btn-login {
+    background: #f5f7f6;
+    color: #1e3a2f;
+    border: 1px solid #c8d9d0;
+}
+
+    .btn-login:hover {
+        background: #e8f0ec;
+        transform: translateY(-2px);
+    }
+
+.btn-icon {
+    font-size: 1.1rem;
+    transition: transform 0.3s ease;
+}
+
+.btn-reviews:hover .btn-icon,
+.btn-enroll:hover .btn-icon,
+.btn-login:hover .btn-icon {
+    transform: translateX(3px);
+}
+
+/* Состояние загрузки */
+.loading-spinner {
+    text-align: center;
+    padding: 80px 20px;
+    animation: fadeIn 0.5s ease;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    margin: 0 auto 20px;
+    border: 3px solid #e0f0e5;
+    border-top: 3px solid #2e7d32;
+    border-radius: 50%;
+    animation: rotate 1s linear infinite;
+}
+
+.loading-spinner p {
+    color: #4a6658;
+    font-size: 1.1rem;
+    animation: pulse 2s infinite;
+}
+
+/* Пустое состояние */
 .no-courses {
     text-align: center;
-    padding: 60px 20px;
-    color: #558b2f;
-    font-size: 1.2rem;
-    background: #f9f9f9;
-    border-radius: 30px;
-    margin: 20px;
-    border: 2px dashed #c8e6c9;
+    padding: 80px 20px;
+    background: #f8fbf9;
+    border-radius: 40px;
+    animation: scaleIn 0.5s ease;
 }
 
-/* Адаптация для мобильных */
+.no-courses-icon {
+    font-size: 5rem;
+    margin-bottom: 20px;
+    opacity: 0.5;
+    animation: bounce 2s infinite;
+}
+
+.no-courses-title {
+    color: #1e3a2f;
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    animation: fadeInUp 0.5s ease 0.2s both;
+}
+
+.no-courses-text {
+    color: #4a6658;
+    font-size: 1.1rem;
+    animation: fadeInUp 0.5s ease 0.3s both;
+}
+
+/* Адаптивность */
 @media (max-width: 768px) {
-    h3 {
-        font-size: 1.8rem;
-        margin: 30px 0 20px 0;
+    .catalog-title {
+        font-size: 2.2rem;
+        animation: fadeIn 0.8s ease;
     }
 
     .courses-grid {
         grid-template-columns: 1fr;
-        gap: 20px;
-        padding: 15px;
     }
 
-    .card-header {
-        font-size: 1rem;
-        padding: 12px 15px;
+    .course-actions {
+        flex-direction: column;
     }
 
-    .card-body {
-        padding: 20px 15px;
+    .btn-reviews, .btn-enroll, .btn-login {
+        width: 100%;
     }
 
-    .card-title {
-        font-size: 1.3rem;
-    }
-
-    .btn {
-        padding: 10px 20px;
-        font-size: 0.95rem;
+    .course-card {
+        animation: fadeIn 0.8s ease;
     }
 }
 
 @media (max-width: 480px) {
-    h3 {
-        font-size: 1.5rem;
+    .catalog-container {
+        padding: 20px 15px;
     }
 
-    .courses-grid {
-        padding: 10px;
+    .catalog-title {
+        font-size: 2rem;
     }
 
-    .card {
-        border-radius: 20px;
+    .course-content {
+        padding: 20px;
     }
 
-    .card-title {
-        font-size: 1.2rem;
+    .course-title {
+        font-size: 1.4rem;
     }
+
+    .course-stats {
+        padding: 12px 20px;
+    }
+
+    .course-actions {
+        padding: 15px 20px 20px;
+    }
+}
+
+/* Дополнительные эффекты при наведении */
+.course-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.7s ease;
+    pointer-events: none;
+}
+
+.course-card:hover::before {
+    left: 100%;
+}
+
+/* Счетчик отзывов с анимацией */
+@keyframes countUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.reviews-count span {
+    display: inline-block;
+    animation: countUp 0.5s ease;
 }

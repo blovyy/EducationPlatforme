@@ -31,94 +31,129 @@
             @if (errorMessage != null)
             {
                 <div style="background: #ffebee; border-left: 4px solid #d32f2f; border-radius: 12px; padding: 15px; margin-bottom: 25px; color: #d32f2f;">
-                    @errorMessage
+                    ⚠️ @errorMessage
                 </div>
             }
 
-            <EditForm Model="Input" method="post" OnValidSubmit="RegisterUser">
-                <DataAnnotationsValidator />
-                <ValidationSummary class="text-danger" style="background: #ffebee; border-radius: 12px; padding: 15px; margin-bottom: 25px;" />
-
-                <h2 style="color: #2e7d32; text-align: center; font-size: 1.8rem; margin-bottom: 25px; font-weight: 600;">Регистрация</h2>
-
-                <!-- Логин -->
-                <div style="margin-bottom: 20px;">
-                    <label for="username" style="display: block; margin-bottom: 8px; color: #2e7d32; font-weight: 500;">👤 Логин</label>
-                    <InputText @bind-Value="Input.UserName" id="username"
-                               style="width: 100%; padding: 15px; border: 2px solid #e8f5e9; border-radius: 16px; font-size: 1rem; transition: all 0.3s; background: #f9f9f9;"
-                               placeholder="username" />
-                    <small style="display: block; margin-top: 5px; color: #81c784;">Латиница и цифры, не менее 6 символов</small>
-                    <ValidationMessage For="() => Input.UserName" style="color: #d32f2f; font-size: 0.85rem; margin-top: 5px;" />
+            @if (successMessage != null)
+            {
+                <div style="background: #e8f5e9; border-left: 4px solid #2e7d32; border-radius: 12px; padding: 15px; margin-bottom: 25px; color: #2e7d32;">
+                    ✅ @successMessage
                 </div>
+            }
 
-                <!-- ФИО -->
-                <div style="margin-bottom: 20px;">
-                    <label for="fullname" style="display: block; margin-bottom: 8px; color: #2e7d32; font-weight: 500;">📝 ФИО</label>
-                    <InputText @bind-Value="Input.FullName" id="fullname"
-                               style="width: 100%; padding: 15px; border: 2px solid #e8f5e9; border-radius: 16px; font-size: 1rem; transition: all 0.3s; background: #f9f9f9;"
-                               placeholder="Иванов Иван Иванович" />
-                    <small style="display: block; margin-top: 5px; color: #81c784;">Только кириллица и пробелы</small>
-                    <ValidationMessage For="() => Input.FullName" style="color: #d32f2f; font-size: 0.85rem; margin-top: 5px;" />
-                </div>
+            @if (showRegistrationForm)
+            {
+                <EditForm Model="Input" method="post" OnValidSubmit="RegisterUser" FormName="register">
+                    <DataAnnotationsValidator />
+                    <ValidationSummary class="text-danger" style="background: #ffebee; border-radius: 12px; padding: 15px; margin-bottom: 25px;" />
 
-                <!-- Телефон -->
-                <div style="margin-bottom: 20px;">
-                    <label for="phone" style="display: block; margin-bottom: 8px; color: #2e7d32; font-weight: 500;">📱 Телефон</label>
-                    <InputText @bind-Value="Input.PhoneNumber" id="phone"
-                               style="width: 100%; padding: 15px; border: 2px solid #e8f5e9; border-radius: 16px; font-size: 1rem; transition: all 0.3s; background: #f9f9f9;"
-                               placeholder="8(999)123-45-67" />
-                    <small style="display: block; margin-top: 5px; color: #81c784;">Формат: 8(XXX)XXX-XX-XX</small>
-                    <ValidationMessage For="() => Input.PhoneNumber" style="color: #d32f2f; font-size: 0.85rem; margin-top: 5px;" />
-                </div>
+                    <h2 style="color: #2e7d32; text-align: center; font-size: 1.8rem; margin-bottom: 25px; font-weight: 600;">Регистрация</h2>
 
-                <!-- Email -->
-                <div style="margin-bottom: 20px;">
-                    <label for="email" style="display: block; margin-bottom: 8px; color: #2e7d32; font-weight: 500;">📧 Email</label>
-                    <InputText @bind-Value="Input.Email" id="email"
-                               style="width: 100%; padding: 15px; border: 2px solid #e8f5e9; border-radius: 16px; font-size: 1rem; transition: all 0.3s; background: #f9f9f9;"
-                               placeholder="name@example.com" />
-                    <ValidationMessage For="() => Input.Email" style="color: #d32f2f; font-size: 0.85rem; margin-top: 5px;" />
-                </div>
+                    <!-- Логин -->
+                    <div style="margin-bottom: 20px;">
+                        <label for="username" style="display: block; margin-bottom: 8px; color: #2e7d32; font-weight: 500;">👤 Логин</label>
+                        <InputText @bind-Value="Input.UserName" id="username"
+                                   style="width: 100%; padding: 15px; border: 2px solid #e8f5e9; border-radius: 16px; font-size: 1rem; transition: all 0.3s; background: #f9f9f9;"
+                                   placeholder="username"
+                                   disabled="@isProcessing" />
+                        <small style="display: block; margin-top: 5px; color: #81c784;">Латиница и цифры, не менее 6 символов</small>
+                        <ValidationMessage For="() => Input.UserName" style="color: #d32f2f; font-size: 0.85rem; margin-top: 5px;" />
+                    </div>
 
-                <!-- Пароль -->
-                <div style="margin-bottom: 20px;">
-                    <label for="password" style="display: block; margin-bottom: 8px; color: #2e7d32; font-weight: 500;">🔒 Пароль</label>
-                    <InputText type="password" @bind-Value="Input.Password" id="password"
-                               style="width: 100%; padding: 15px; border: 2px solid #e8f5e9; border-radius: 16px; font-size: 1rem; transition: all 0.3s; background: #f9f9f9;"
-                               placeholder="••••••••" />
-                    <small style="display: block; margin-top: 5px; color: #81c784;">Минимум 8 символов</small>
-                    <ValidationMessage For="() => Input.Password" style="color: #d32f2f; font-size: 0.85rem; margin-top: 5px;" />
-                </div>
+                    <!-- ФИО -->
+                    <div style="margin-bottom: 20px;">
+                        <label for="fullname" style="display: block; margin-bottom: 8px; color: #2e7d32; font-weight: 500;">📝 ФИО</label>
+                        <InputText @bind-Value="Input.FullName" id="fullname"
+                                   style="width: 100%; padding: 15px; border: 2px solid #e8f5e9; border-radius: 16px; font-size: 1rem; transition: all 0.3s; background: #f9f9f9;"
+                                   placeholder="Иванов Иван Иванович"
+                                   disabled="@isProcessing" />
+                        <small style="display: block; margin-top: 5px; color: #81c784;">Только кириллица и пробелы</small>
+                        <ValidationMessage For="() => Input.FullName" style="color: #d32f2f; font-size: 0.85rem; margin-top: 5px;" />
+                    </div>
 
-                <!-- Подтверждение пароля -->
-                <div style="margin-bottom: 25px;">
-                    <label for="confirmPassword" style="display: block; margin-bottom: 8px; color: #2e7d32; font-weight: 500;">🔒 Подтверждение пароля</label>
-                    <InputText type="password" @bind-Value="Input.ConfirmPassword" id="confirmPassword"
-                               style="width: 100%; padding: 15px; border: 2px solid #e8f5e9; border-radius: 16px; font-size: 1rem; transition: all 0.3s; background: #f9f9f9;"
-                               placeholder="••••••••" />
-                    <ValidationMessage For="() => Input.ConfirmPassword" style="color: #d32f2f; font-size: 0.85rem; margin-top: 5px;" />
-                </div>
+                    <!-- Телефон -->
+                    <div style="margin-bottom: 20px;">
+                        <label for="phone" style="display: block; margin-bottom: 8px; color: #2e7d32; font-weight: 500;">📱 Телефон</label>
+                        <InputText @bind-Value="Input.PhoneNumber" id="phone"
+                                   style="width: 100%; padding: 15px; border: 2px solid #e8f5e9; border-radius: 16px; font-size: 1rem; transition: all 0.3s; background: #f9f9f9;"
+                                   placeholder="8(999)123-45-67"
+                                   disabled="@isProcessing" />
+                        <small style="display: block; margin-top: 5px; color: #81c784;">Формат: 8(XXX)XXX-XX-XX</small>
+                        <ValidationMessage For="() => Input.PhoneNumber" style="color: #d32f2f; font-size: 0.85rem; margin-top: 5px;" />
+                    </div>
 
-                <!-- Кнопка -->
-                <button type="submit" style="width: 100%; padding: 16px; background: linear-gradient(135deg, #2e7d32, #4caf50); color: white; border: none; border-radius: 50px; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: all 0.3s; box-shadow: 0 10px 25px rgba(46, 125, 50, 0.3); margin: 10px 0 20px 0;">
-                     Создать аккаунт
-                </button>
+                    <!-- Email -->
+                    <div style="margin-bottom: 20px;">
+                        <label for="email" style="display: block; margin-bottom: 8px; color: #2e7d32; font-weight: 500;">📧 Email</label>
+                        <InputText @bind-Value="Input.Email" id="email"
+                                   style="width: 100%; padding: 15px; border: 2px solid #e8f5e9; border-radius: 16px; font-size: 1rem; transition: all 0.3s; background: #f9f9f9;"
+                                   placeholder="name@example.com"
+                                   disabled="@isProcessing" />
+                        <ValidationMessage For="() => Input.Email" style="color: #d32f2f; font-size: 0.85rem; margin-top: 5px;" />
+                    </div>
 
-                <!-- Ссылка на вход -->
-                <div style="text-align: center; padding-top: 20px; border-top: 1px solid #e8f5e9;">
-                    <span style="color: #558b2f;">Уже есть аккаунт? </span>
-                    <a href="/Account/Login" style="color: #2e7d32; text-decoration: none; font-weight: 600; transition: all 0.3s;">
-                        Войти
+                    <!-- Пароль -->
+                    <div style="margin-bottom: 20px;">
+                        <label for="password" style="display: block; margin-bottom: 8px; color: #2e7d32; font-weight: 500;">🔒 Пароль</label>
+                        <InputText type="password" @bind-Value="Input.Password" id="password"
+                                   style="width: 100%; padding: 15px; border: 2px solid #e8f5e9; border-radius: 16px; font-size: 1rem; transition: all 0.3s; background: #f9f9f9;"
+                                   placeholder="••••••••"
+                                   disabled="@isProcessing" />
+                        <small style="display: block; margin-top: 5px; color: #81c784;">Минимум 8 символов</small>
+                        <ValidationMessage For="() => Input.Password" style="color: #d32f2f; font-size: 0.85rem; margin-top: 5px;" />
+                    </div>
+
+                    <!-- Подтверждение пароля -->
+                    <div style="margin-bottom: 25px;">
+                        <label for="confirmPassword" style="display: block; margin-bottom: 8px; color: #2e7d32; font-weight: 500;">🔒 Подтверждение пароля</label>
+                        <InputText type="password" @bind-Value="Input.ConfirmPassword" id="confirmPassword"
+                                   style="width: 100%; padding: 15px; border: 2px solid #e8f5e9; border-radius: 16px; font-size: 1rem; transition: all 0.3s; background: #f9f9f9;"
+                                   placeholder="••••••••"
+                                   disabled="@isProcessing" />
+                        <ValidationMessage For="() => Input.ConfirmPassword" style="color: #d32f2f; font-size: 0.85rem; margin-top: 5px;" />
+                    </div>
+
+                    <!-- Кнопка -->
+                    <button type="submit" style="width: 100%; padding: 16px; background: linear-gradient(135deg, #2e7d32, #4caf50); color: white; border: none; border-radius: 50px; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: all 0.3s; box-shadow: 0 10px 25px rgba(46, 125, 50, 0.3); margin: 10px 0 20px 0;" disabled="@isProcessing">
+                        @if (isProcessing)
+                        {
+                            <span>Регистрация...</span>
+                        }
+                        else
+                        {
+                            <span> Создать аккаунт</span>
+                        }
+                    </button>
+
+                    <!-- Ссылка на вход -->
+                    <div style="text-align: center; padding-top: 20px; border-top: 1px solid #e8f5e9;">
+                        <span style="color: #558b2f;">Уже есть аккаунт? </span>
+                        <a href="/Account/Login" style="color: #2e7d32; text-decoration: none; font-weight: 600; transition: all 0.3s;">
+                            Войти
+                        </a>
+                    </div>
+                </EditForm>
+            }
+            else
+            {
+                <!-- Кнопка для перехода на страницу входа после успешной регистрации -->
+                <div style="text-align: center; margin-top: 20px;">
+                    <a href="/Account/Login" style="display: inline-block; padding: 16px 32px; background: linear-gradient(135deg, #2e7d32, #4caf50); color: white; border: none; border-radius: 50px; font-size: 1.1rem; font-weight: 600; text-decoration: none; box-shadow: 0 10px 25px rgba(46, 125, 50, 0.3);">
+                        Перейти на страницу входа
                     </a>
                 </div>
-            </EditForm>
+            }
         </div>
     </div>
 </div>
 
 @code {
     private string? errorMessage;
+    private string? successMessage;
     private IEnumerable<IdentityError>? identityErrors;
+    private bool isProcessing = false;
+    private bool showRegistrationForm = true;
 
     [SupplyParameterFromForm]
     private InputModel Input { get; set; } = new();
@@ -128,8 +163,15 @@
 
     private async Task RegisterUser()
     {
+        // Защита от повторной отправки формы
+        if (isProcessing)
+            return;
+
         try
         {
+            isProcessing = true;
+            errorMessage = null;
+
             var user = new ApplicationUser
             {
                 UserName = Input.UserName,
@@ -144,38 +186,30 @@
             {
                 Logger.LogInformation("Пользователь {UserName} успешно создан.", user.UserName);
 
-                if (UserManager.Options.SignIn.RequireConfirmedAccount)
-                {
-                    var code = await UserManager.GenerateEmailConfirmationTokenAsync(user);
-                    code = WebEncoders.Base64UrlEncode(Encoding.UTF8.GetBytes(code));
-                    var callbackUrl = NavigationManager.GetUriWithQueryParameters(
-                        NavigationManager.ToAbsoluteUri("Account/ConfirmEmail").AbsoluteUri,
-                        new Dictionary<string, object?>
-                        {
-                            ["userId"] = user.Id,
-                            ["code"] = code,
-                            ["returnUrl"] = ReturnUrl
-                        });
+                // Показываем сообщение об успехе
+                successMessage = "Регистрация прошла успешно!";
 
-                    await EmailSender.SendConfirmationLinkAsync(user, Input.Email, HtmlEncoder.Default.Encode(callbackUrl));
-                    NavigationManager.NavigateTo($"Account/RegisterConfirmation?email={Uri.EscapeDataString(Input.Email)}&returnUrl={ReturnUrl}");
-                }
-                else
-                {
-                    await SignInManager.SignInAsync(user, isPersistent: false);
-                    NavigationManager.NavigateTo(ReturnUrl ?? "/");
-                }
+                // Скрываем форму регистрации
+                showRegistrationForm = false;
+
+                // Сбрасываем состояние обработки
+                isProcessing = false;
+
+                // Обновляем интерфейс
+                StateHasChanged();
             }
             else
             {
                 identityErrors = result.Errors;
                 errorMessage = string.Join(Environment.NewLine, identityErrors.Select(e => e.Description));
+                isProcessing = false;
             }
         }
         catch (Exception ex)
         {
             errorMessage = $"Ошибка при регистрации: {ex.Message}";
             Logger.LogError(ex, "Ошибка регистрации для пользователя {UserName}", Input.UserName);
+            isProcessing = false;
         }
     }
 
@@ -194,7 +228,7 @@
         public string FullName { get; set; } = "";
 
         [Required(ErrorMessage = "Телефон обязателен для заполнения")]
-        [RegularExpression(@"^8\(\d{3}\)\d{3}-\d{2}-\d{2}$",
+        [RegularExpression(@"^(\+7|8)?[\s\-]?\(?\d{3}\)?[\s\-]?\d{3}[\s\-]?\d{2}[\s\-]?\d{2}$",
             ErrorMessage = "Телефон должен быть в формате: 8(XXX)XXX-XX-XX")]
         [Display(Name = "Телефон")]
         public string PhoneNumber { get; set; } = "";
